@@ -313,12 +313,91 @@
   .tap-cue { display: none; font-size: 12px; font-weight: 700; color: var(--clover); margin-top: 8px; }
 
   .audit-section {
-    margin-top: 20px;
+    margin-top: 22px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 20px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(24,36,29,0.03);
   }
+  .meth-subhead {
+    font-size: 16.5px; font-weight: 800; color: var(--clover-dark);
+    margin: 24px 0 8px; padding-top: 18px; border-top: 1px solid var(--border);
+  }
+  .meth-subhead:first-of-type { margin-top: 16px; padding-top: 14px; }
+  .meth-lead { margin: 0 0 12px; font-size: 13.8px; color: var(--muted); max-width: 980px; }
+
+  /* 4-Stage Pipeline Flow */
+  .pipe-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px;
+  }
+  @media (max-width: 980px) { .pipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pipe-grid { grid-template-columns: 1fr; } }
+  .pipe-step {
+    background: var(--surface-soft); border: 1px solid var(--border); border-top: 3.5px solid var(--clover);
+    border-radius: 11px; padding: 14px; font-size: 13px; position: relative;
+  }
+  .pipe-num {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--clover-dark); background: var(--clover-tint);
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .pipe-step h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--ink); }
+  .pipe-step p { margin: 0; color: var(--muted); font-size: 12.8px; line-height: 1.46; }
+
+  /* 8 Public Data Sources Cards */
+  .ds-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px;
+  }
+  @media (max-width: 820px) { .ds-grid { grid-template-columns: 1fr; } }
+  .ds-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+    font-size: 13px; overflow-wrap: anywhere;
+  }
+  .ds-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .ds-name { font-weight: 800; font-size: 14.2px; color: var(--ink); }
+  .ds-count {
+    font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--clover-tint); color: var(--clover-dark); border: 1px solid #B7DEC9;
+  }
+  .ds-line { margin: 4px 0; color: var(--muted); font-size: 12.7px; line-height: 1.45; }
+  .ds-line strong { color: var(--ink); }
+
+  /* Relationship & Join Architecture Diagram + Formula Box */
+  .rel-diagram {
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin-top: 12px;
+  }
+  .rel-hub-wrap {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
+  }
+  @media (max-width: 860px) {
+    .rel-hub-wrap { grid-template-columns: 1fr; }
+    .rel-arrow { transform: rotate(90deg); margin: 2px auto; }
+  }
+  .rel-col { display: flex; flex-direction: column; gap: 8px; }
+  .rel-node {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 11px; font-size: 12.5px;
+  }
+  .rel-node b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+  .rel-center {
+    background: var(--clover-dark); color: #fff; border-radius: 12px; padding: 16px;
+    text-align: center; max-width: 290px; margin: 0 auto;
+  }
+  .rel-center b { display: block; font-size: 14px; margin-bottom: 5px; }
+  .rel-center span { font-size: 12px; opacity: 0.92; display: block; line-height: 1.4; }
+  .formula-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 12px;
+  }
+  .formula-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px; font-size: 12.5px;
+  }
+  .formula-box code {
+    display: block; background: #F2EFE7; padding: 6px 8px; border-radius: 6px;
+    font-size: 11.8px; color: var(--clover-dark); font-weight: 700; margin-top: 5px; overflow-x: auto;
+  }
+
   .audit-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 12px; margin-top: 12px;
   }
@@ -326,6 +405,9 @@
     background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 13px; font-size: 13px;
   }
   .audit-card h4 { margin: 0 0 5px; font-size: 14px; color: var(--ink); }
+  @media (max-width: 679px) {
+    .audit-section { padding: 15px; }
+  }
   .foot {
     margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
@@ -437,7 +519,7 @@
   <nav class="mobile-tabs" aria-label="Mobile view switcher">
     <button class="m-tab active" data-mview="list" type="button">Ranked Towns (11)</button>
     <button class="m-tab" data-mview="map" type="button">TN Map</button>
-    <button class="m-tab" data-mview="audit" type="button">Audit Proof</button>
+    <button class="m-tab" data-mview="audit" type="button">Methodology</button>
   </nav>
 
   <div class="toolbar">
@@ -481,11 +563,179 @@
     </section>
   </div>
 
-  <section class="audit-section" aria-label="Methodology and False-Positive Audit">
-    <h2 style="margin:0 0 6px;font-size:18px;">Ground-Truth Verification: Why Other Towns Were Excluded &amp; Data Boundaries</h2>
-    <p style="margin:0;font-size:13.5px;color:var(--muted);">
-      Before locking these 11 towns, a two-stage verification (deterministic raw-address cross-check + independent audit against Tamil Nadu <code>DMRHS</code> / <code>GHQH</code> hospital bed registries and <code>CBSE SARAS</code>) caught and removed false positives:
+  <section class="audit-section" id="methodologySection" aria-label="Methodology, Data Sources, Extraction Process and Relationships">
+    <h2 style="margin:0 0 6px;font-size:21px;">How This Atlas Was Built: Process, Public Data Sources &amp; Spatial Relationships</h2>
+    <p class="meth-lead">
+      Public datasets in India do not share a common primary key&mdash;health insurance registries store prose street addresses, population grids use hexagonal <code>H3</code> indices, real-estate filings use Revenue Village &amp; Survey Numbers (<code>S.F. No.</code>), and highway networks use vector ways. Below is the complete end-to-end engineering pipeline used to unify all <strong>8 public datasets</strong> into one verified coordinate graph.
     </p>
+
+    <h3 class="meth-subhead">1. Four-Stage Extraction &amp; Decision Pipeline</h3>
+    <div class="pipe-grid">
+      <div class="pipe-step">
+        <span class="pipe-num">Stage 1 &middot; Candidate Universe</span>
+        <h4>558 Official Non-Metro Towns</h4>
+        <p>Merged OpenStreetMap <code>place=town/municipality</code> (386), India Post Taluk HQs, and all 428 <code>UDISE+</code> Block HQs strictly inside Tamil Nadu&rsquo;s state polygon. Removed <strong>20&ndash;52 km anti-suburb buffers</strong> around the 12 major Municipal Corporations (plus Hosur/Bengaluru &amp; Puducherry cores) and excluded towns within <strong>16 km</strong> of any MBBS Medical College Hospital.</p>
+      </div>
+      <div class="pipe-step">
+        <span class="pipe-num">Stage 2 &middot; Spatial Unification</span>
+        <h4>Multi-Radius k-d Tree Joins</h4>
+        <p>Projected all coordinates into a local metric plane (<code>km</code> around <code>11.0&deg;N</code>) and indexed in <code>scipy.spatial.cKDTree</code>. Queried exact resident population at <code>5 km</code>, <code>8 km</code> (school bus radius), <code>12 km</code>, and <code>15 km</code> (secondary ambulance radius) against capacity-weighted hospitals and CBSE/Higher-Secondary schools.</p>
+      </div>
+      <div class="pipe-step">
+        <span class="pipe-num">Stage 3 &middot; Why Score</span>
+        <h4>Harmonic Simultaneous Need</h4>
+        <p>Measured continuous per-capita unmet demand against <code>1</code> secondary hospital per <code>60,000</code> people and <code>1</code> modern Senior Secondary/CBSE hub per <code>30,000</code> people, scaled by travel distance to the nearest facility. Ranked by <strong>Harmonic Mean</strong> so only towns lacking <em>both</em> facilities simultaneously survive (&ge;18 km apart).</p>
+      </div>
+      <div class="pipe-step">
+        <span class="pipe-num">Stage 4 &middot; Online vs Offline Land</span>
+        <h4>Dual Parcel &amp; Corridor Engine</h4>
+        <p><strong style="color:var(--list1)">Online (Blue):</strong> Matched <code>TNRERA</code> approved layouts (&le;12.5 km) + multi-acre portal listings.<br><strong style="color:var(--list2)">Offline (Green):</strong> Intersected <code>OSM</code> highways, farmland polygons, hazard clearances (&ge;350m from water/forests), and <code>Kontur</code> low built-up cells (&le;350 pop / 450m) for direct landowner outreach.</p>
+      </div>
+    </div>
+
+    <h3 class="meth-subhead">2. The 8 Public Data Sources &amp; Exact Extraction Process</h3>
+    <div class="ds-grid">
+      <div class="ds-card">
+        <div class="ds-top">
+          <span class="ds-name">1. Kontur Population H3 Grid (India)</span>
+          <span class="ds-count">82,025 TN Cells &middot; 8.40 Cr Pop</span>
+        </div>
+        <div class="ds-line"><strong>What it is:</strong> High-resolution <code>400m</code> hexagonal (H3 Resolution-8) resident population density derived from satellite building footprints + census calibration.</div>
+        <div class="ds-line"><strong>Extraction process:</strong> Streamed the <code>399 MB</code> SQLite GeoPackage (<code>kontur_population_IN.gpkg</code>), converted every H3 index via <code>h3.cell_to_latlng()</code>, and clipped strictly against Tamil Nadu&rsquo;s prepared polygon (<code>8,39,97,855</code> residents).</div>
+        <div class="ds-line"><strong>Role &amp; relationship:</strong> Provides exact catchment demand (<code>5/8/12/15 km</code>) for <em>Why</em> AND serves as an <strong>inverse built-up density filter</strong> (<code>&le;350</code> residents in <code>450m</code> = unbuilt open agricultural land) for <em>Offline</em> parcels.</div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-top">
+          <span class="ds-name">2. TN Health CMCHIS Hospital Registry</span>
+          <span class="ds-count">2,168 Empanelled Hospitals</span>
+        </div>
+        <div class="ds-line"><strong>What it is:</strong> Chief Minister&rsquo;s Comprehensive Health Insurance Scheme official registry of Government &amp; Private hospitals with 39 clinical specialty flags (Cardiology, NICU, C-section, ICU, Dialysis, Trauma, Oncology).</div>
+        <div class="ds-line"><strong>Extraction process:</strong> Paginated JSON harvest from <code>chtn.cmchistn.com/api/v1/tpa-hospitals-v2/</code> &amp; <code>high-end-hospitals/</code>; filtered out single-specialty eye/dental/scan centres; geocoded 100% via PIN + road-stripped Tamil phonetic town matching.</div>
+        <div class="ds-line"><strong>Role &amp; relationship:</strong> Primary measure of affordable multi-specialty surgical &amp; inpatient capacity within <code>15 km</code> (weighted <code>6.0&times;</code> Medical College, <code>3.0&times;</code> District/GHQH, <code>1.4&times;</code> Taluk GH, <code>1.0&times;</code> Private Multi-Specialty).</div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-top">
+          <span class="ds-name">3. Innuyir Kaappom &ndash; NK-48 Trauma Network</span>
+          <span class="ds-count">773 GPS-Verified Centres</span>
+        </div>
+        <div class="ds-line"><strong>What it is:</strong> Government of Tamil Nadu&rsquo;s official golden-hour emergency &amp; accident trauma-care hospital network (<code>Level 1 / Level 2 / Level 3</code>).</div>
+        <div class="ds-line"><strong>Extraction process:</strong> Extracted directly from <code>chtn.cmchistn.com/api/v1/nk48-hospitals/</code> with official <code>latitude</code>, <code>longitude</code>, and trauma tier.</div>
+        <div class="ds-line"><strong>Role &amp; relationship:</strong> Anchors exact golden-hour emergency distance (<code>nearest_trauma_km</code>) and validates 24&times;7 surgical readiness around every candidate town.</div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-top">
+          <span class="ds-name">4. CBSE SARAS Official School Directory</span>
+          <span class="ds-count">1,843 Affiliated Schools</span>
+        </div>
+        <div class="ds-line"><strong>What it is:</strong> Central Board of Secondary Education&rsquo;s official Tamil Nadu affiliation registry (<code>State = 19</code>) covering Senior Secondary &amp; Secondary K-12 campuses.</div>
+        <div class="ds-line"><strong>Extraction process:</strong> Harvested from <code>saras.cbse.gov.in</code>, HTML-unescaped (<code>&amp;#xD;&amp;#xA;</code>), stripped highway-destination prefixes (<code>&ldquo;&lt;Town&gt; Main Road&rdquo;</code>) and broad <code>&ldquo;&lt;Town&gt; Taluk&rdquo;</code> suffixes before phonetic geocoding + deterministic raw-text town stem verification.</div>
+        <div class="ds-line"><strong>Role &amp; relationship:</strong> Measures modern national-board K-12 supply within <code>8 km</code> &amp; <code>12 km</code> and distance to the nearest CBSE school.</div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-top">
+          <span class="ds-name">5. Ministry of Education UDISE+ (2025&ndash;26)</span>
+          <span class="ds-count">57,566 Schools &middot; 428 Blocks</span>
+        </div>
+        <div class="ds-line"><strong>What it is:</strong> Official all-board school census of Tamil Nadu (<code>41,669</code> rural + <code>15,897</code> urban schools; <code>1.24 Crore</code> students across 38 districts and 428 educational blocks).</div>
+        <div class="ds-line"><strong>Extraction process:</strong> Queried <code>api.udiseplus.gov.in/open-services/v1.1/</code> for Tamil Nadu state rollups, 38 district masters, and all 428 Panchayat Union / Block HQ names.</div>
+        <div class="ds-line"><strong>Role &amp; relationship:</strong> Supplies the complete list of 428 official Block HQ nodal towns for Stage 1 and establishes the state-board baseline context.</div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-top">
+          <span class="ds-name">6. Geofabrik OpenStreetMap PBF (Southern Zone)</span>
+          <span class="ds-count">536 MB Binary PBF Stream</span>
+        </div>
+        <div class="ds-line"><strong>What it is:</strong> Complete vector road, settlement, facility, land-use, and hydrography graph of South India (including Puducherry, Kerala, Karnataka &amp; AP border belts).</div>
+        <div class="ds-line"><strong>Extraction process:</strong> Parsed in C++/Python via <code>pyosmium</code> to extract <code>9,112</code> regional secondary hospitals (kept <em>unclipped</em> on supply so border centres like Puducherry <code>JIPMER</code> are counted!), <code>12,710</code> settlements, <code>739</code> local <code>NH/SH/MDR</code> highway ways, <code>231</code> farmland/vacant polygons, and <code>157</code> water/forest hazards.</div>
+        <div class="ds-line"><strong>Role &amp; relationship:</strong> Cross-checks private nursing homes/matric schools AND drives the <strong>Green Offline Corridor</strong> selector (highway frontage + hazard clearance).</div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-top">
+          <span class="ds-name">7. TNRERA Registered Projects (2022&ndash;2026) + Portals</span>
+          <span class="ds-count">16,135 Projects &middot; 5,011 Exact GPS</span>
+        </div>
+        <div class="ds-line"><strong>What it is:</strong> Tamil Nadu Real Estate Regulatory Authority&rsquo;s multi-year online &amp; offline registry of approved residential buildings and DTCP plotted layouts (<code>7,50,806</code> plots/units), paired with <code>99acres</code> / <code>RealEstateIndia</code> acreage checks.</div>
+        <div class="ds-line"><strong>Extraction process:</strong> Harvested from <code>rera.tn.gov.in</code> (removing lapsed agent &amp; rejected tables), extracting 6-decimal <code>Latitude/Longitude</code>, Survey Numbers (<code>S.F. No.</code>), Revenue Village, and Promoter details; locked strictly to <code>&le;12.5 km</code> euclidean radius.</div>
+        <div class="ds-line"><strong>Role &amp; relationship:</strong> Populates the <strong style="color:var(--list1)">Blue Online</strong> tab &amp; pins&mdash;identifying both active multi-acre listings and local DTCP land aggregators with clean 30-year title history.</div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-top">
+          <span class="ds-name">8. GeoNames India PINs &amp; DataMeet Boundaries</span>
+          <span class="ds-count">11,875 TN Post Offices &middot; 2,035 PINs</span>
+        </div>
+        <div class="ds-line"><strong>What it is:</strong> Postal locality coordinate gazetteer (<code>IN.txt</code>) plus Tamil Nadu ADM1/ADM2 state &amp; district GeoJSON boundaries (augmented with modern 38-district taluk bifurcation rules).</div>
+        <div class="ds-line"><strong>Extraction process:</strong> Indexed by 6-digit PIN and normalized Tamil phonetic stem (unifying suffixes like <code>-pettai/-pattu/-pet/-but</code>, <code>-kazhi/-kali</code>, <code>-kovil/-koil</code>).</div>
+        <div class="ds-line"><strong>Role &amp; relationship:</strong> Bridges prose government addresses to coordinates, resolves modern districts (<code>Kallakurichi</code>, <code>Tenkasi</code>, <code>Tirupattur</code>, <code>Ranipet</code>, <code>Chengalpattu</code>, <code>Mayiladuthurai</code>), and names target Revenue Villages for Tamil Nilam Patta lookup.</div>
+      </div>
+    </div>
+
+    <h3 class="meth-subhead">3. How the Datasets Connect: Coordinate &amp; Key Relationship Graph</h3>
+    <div class="rel-diagram">
+      <div class="rel-hub-wrap">
+        <div class="rel-col">
+          <div class="rel-node">
+            <b>Demand &amp; Settlement Nodes</b>
+            <code>Kontur H3 (h3_id &rarr; lat, lon)</code> + <code>OSM Places</code> + <code>UDISE+ 428 Blocks</code> + <code>GeoNames 2,035 PINs</code>
+          </div>
+          <div class="rel-node">
+            <b>Prose-Address Facility Registries</b>
+            <code>CMCHIS (2,168)</code> + <code>CBSE SARAS (1,843)</code> &rarr; <em>Road/Taluk Stripper + Phonetic Normalizer</em> &rarr; <code>(lat, lon)</code>
+          </div>
+          <div class="rel-node">
+            <b>GPS-Native Emergency &amp; OSM Supply</b>
+            <code>NK-48 Trauma (773)</code> + <code>Unclipped Southern-Zone OSM Hospitals &amp; Schools</code> (captures border/UT spillover)
+          </div>
+        </div>
+
+        <div class="rel-arrow" style="font-size:22px;font-weight:800;color:var(--clover);text-align:center;">&rArr;</div>
+
+        <div class="rel-col">
+          <div class="rel-center">
+            <b>Unified Metric Spatial Index</b>
+            <span><code>cKDTree</code> in planar km at <code>11.0&deg;N</code><br>(<code>&Delta;y = 110.6 km/&deg;</code>, <code>&Delta;x = 109.2 km/&deg;</code>)</span>
+          </div>
+          <div class="rel-node" style="border-left:4px solid var(--clover);">
+            <b>Output 1 &rarr; <code>Why</code> (Need Proof)</b>
+            <code>5/8/15 km</code> ball queries &rarr; Capacity-Weighted Deficit &times; Nearest-Care Distance &rarr; Harmonic Dual Score
+          </div>
+          <div class="rel-node" style="border-left:4px solid var(--list1);">
+            <b>Output 2 &rarr; <span style="color:var(--list1)">Online (Blue Pins)</span></b>
+            <code>&le;12.5 km</code> join to <code>TNRERA (S.F. No., Village, Promoter)</code> + <code>99acres / RealEstateIndia</code> acreage
+          </div>
+          <div class="rel-node" style="border-left:4px solid var(--list2);">
+            <b>Output 3 &rarr; <span style="color:var(--list2)">Offline (Green Pins)</span></b>
+            <code>OSM NH/SH/MDR</code> &cap; <code>Hazard Buffer &ge;350m</code> &cap; <code>Kontur 450m Pop &le;350</code> &rarr; <code>Tamil Nilam Patta</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-box">
+          <strong>Hospital Need Index (<code>15 km</code> Ambulance Catchment)</strong>
+          <code>UnmetHosp = max(0, EffPop15k &minus; 60,000 &times; EffHospCap15k)</code>
+          <code>HospRaw = (UnmetHosp / 1,00,000) &times; DeficitRatio &times; DistPenalty(CMCHIS, NK48, MedCol)</code>
+        </div>
+        <div class="formula-box">
+          <strong>School Need Index (<code>8 km</code> Daily Bus Catchment)</strong>
+          <code>UnmetSchool = max(0, EffPop8k &minus; 30,000 &times; EffK12Cap8k)</code>
+          <code>SchoolRaw = (UnmetSchool / 50,000) &times; DeficitRatio &times; DistPenalty(NearestCBSE)</code>
+        </div>
+        <div class="formula-box">
+          <strong>Simultaneous Combined Score (Harmonic Mean)</strong>
+          <code>DualScore = (2 &times; HospIdx &times; SchoolIdx) / (HospIdx + SchoolIdx)</code>
+          <span style="display:block;margin-top:4px;color:var(--muted);font-size:11.8px;">Forces <em>both</em> healthcare and schooling deficits to be high in the same town (&ge;18 km deduplication).</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="meth-subhead">4. Ground-Truth Verification: False Positives Caught &amp; Known Data Boundaries</h3>
     <div class="audit-grid">
       <div class="audit-card">
         <h4>1. Highway-Address Geocoding Trap Fixed</h4>
