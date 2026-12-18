@@ -1192,7 +1192,122 @@
       "raw_sch": 2.412263104682301,
       "hosp_need_idx": 79.7,
       "school_need_idx": 98.9,
-      "combined_need_idx": 88.3
+      "combined_need_idx": 88.3,
+      "list1_online_listings": [
+        {
+          "status": "Nearby Corridor Only (0 in town)",
+          "title": "2.06 Acres Agricultural Tract — Madathukulam Road",
+          "size": "2.06 Acres (89,733 sq.ft)",
+          "price": "~₹90 Lakh (indicative)",
+          "source": "99acres (Madathukulam belt)",
+          "note": "Zero large commercial parcels listed directly under Komaralingam online; nearest online acreage sits on the Madathukulam–Udumalpet road."
+        }
+      ],
+      "list1_tnrera_count": 5,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/32/LO/3576/2026",
+          "type": "Layout",
+          "promoter": "Mrs R.Gunavathy",
+          "sf_no": "636/2",
+          "village": "Pappankulam",
+          "plots": 38,
+          "dist_km": 5.1,
+          "lat": 10.52231,
+          "lon": 77.31997,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TN/32/Layout/0324/2024",
+          "type": "Layout",
+          "promoter": "Thiru. B.Senthil",
+          "sf_no": "624/1A5A",
+          "village": "Kannamanaickanur",
+          "plots": 35,
+          "dist_km": 9.1,
+          "lat": 10.54401,
+          "lon": 77.28958,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/22/LO/2045/2026",
+          "type": "Layout",
+          "promoter": "M/s. Shree MG Industrial Green City Pvt Ltd",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Thalaiyuthu",
+          "plots": 173,
+          "dist_km": 10.2,
+          "lat": 10.51066,
+          "lon": 77.44227,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/32/LO/2632/2026",
+          "type": "Layout",
+          "promoter": "S.Hyderali",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Kannamanaikanur",
+          "plots": 29,
+          "dist_km": 11.0,
+          "lat": 10.56402,
+          "lon": 77.28603,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "MDR149 / Karatholuvu - Madathukulam - Komaralingam Road (2.74 km North)",
+          "village": "Sarkar Kannadiputhur",
+          "dist_km": 2.74,
+          "direction": "North",
+          "lat": 10.5131,
+          "lon": 77.35382,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on MDR149 / Karatholuvu - Madathukulam - Komaralingam Road (2.74 km north of Komaralingam center, Sarkar Kannadiputhur village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "MDR510 / Udumalpet - Komaralingam road (3.14 km South-East)",
+          "village": "Kolumam",
+          "dist_km": 3.14,
+          "direction": "South-East",
+          "lat": 10.47739,
+          "lon": 77.3779,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on MDR510 / Udumalpet - Komaralingam road (3.14 km south-east of Komaralingam center, Kolumam village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "MDR510 / Udumalpet - Komaralingam road — Pappankulam Belt (4.89 km North-West)",
+          "village": "Pappankulam",
+          "dist_km": 4.89,
+          "direction": "North-West",
+          "lat": 10.51533,
+          "lon": 77.31592,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Pappankulam (4.89 km north-west via MDR510 / Udumalpet - Komaralingam road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "Tertiary Approach Road — Samarayapatti Belt (3.42 km North-West)",
+          "village": "Samarayapatti",
+          "dist_km": 3.42,
+          "direction": "North-West",
+          "lat": 10.50759,
+          "lon": 77.32688,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Samarayapatti (3.42 km north-west via Tertiary Approach Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Kayathar",
@@ -1236,7 +1351,122 @@
       "raw_sch": 1.4093634725874034,
       "hosp_need_idx": 100.0,
       "school_need_idx": 57.8,
-      "combined_need_idx": 73.2
+      "combined_need_idx": 73.2,
+      "list1_online_listings": [
+        {
+          "status": "Active Online Listing",
+          "title": "3.08 Acres Contiguous Parcel — Kayathar",
+          "size": "3.08 Acres (1,34,166 sq.ft)",
+          "price": "~₹5.70 Cr (~₹424/sq.ft)",
+          "source": "99acres (Kayathar, Thoothukudi)",
+          "note": "Multi-acre residential-zoned parcel in Kayathar suitable for institutional conversion; remaining online stock is small 1,200–2,600 sq.ft house plots."
+        }
+      ],
+      "list1_tnrera_count": 11,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/27/LO/0801/2026",
+          "type": "Layout",
+          "promoter": "I Seyadu Mohamad",
+          "sf_no": "421/1B2,1B3,2A1, 422/2,3 and 423/2B",
+          "village": "Kayathar",
+          "plots": 26,
+          "dist_km": 0.6,
+          "lat": 8.94261,
+          "lon": 77.77034,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/27/LO/4099/2026",
+          "type": "Layout",
+          "promoter": "MARIMUTHUPANDIAN P",
+          "sf_no": "127/1C1B, 127/2B, Village, KAYATHAR TA",
+          "village": "Kayathar",
+          "plots": 0,
+          "dist_km": 0.6,
+          "lat": 8.94352,
+          "lon": 77.77501,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/27/LO/0217/2026",
+          "type": "Layout",
+          "promoter": "P Tajthdeen",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Agilandapuram",
+          "plots": 11,
+          "dist_km": 2.1,
+          "lat": 8.96676,
+          "lon": 77.77212,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/27/LO/0963/2026",
+          "type": "Layout",
+          "promoter": "M.Jahirhussain",
+          "sf_no": "175/1B1",
+          "village": "Pannikulam",
+          "plots": 49,
+          "dist_km": 2.9,
+          "lat": 8.93826,
+          "lon": 77.79671,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "NH44 / Madura - Tirunelveli (1.92 km South)",
+          "village": "Kayathar Outskirts",
+          "dist_km": 1.92,
+          "direction": "South",
+          "lat": 8.93071,
+          "lon": 77.76963,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on NH44 / Madura - Tirunelveli (1.92 km south of Kayathar center, Kayathar Outskirts village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "NH44 (3.23 km North)",
+          "village": "Kayathar Outskirts",
+          "dist_km": 3.23,
+          "direction": "North",
+          "lat": 8.97701,
+          "lon": 77.77466,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on NH44 (3.23 km north of Kayathar center, Kayathar Outskirts village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "NH44 / Madura - Tirunelveli — Venkatachalapuram Belt (4.83 km South)",
+          "village": "Venkatachalapuram",
+          "dist_km": 4.83,
+          "direction": "South",
+          "lat": 8.90504,
+          "lon": 77.76398,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Venkatachalapuram (4.83 km south via NH44 / Madura - Tirunelveli); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "NH44 — Kayathar Outskirts Belt (5.04 km North)",
+          "village": "Kayathar Outskirts",
+          "dist_km": 5.04,
+          "direction": "North",
+          "lat": 8.99294,
+          "lon": 77.77935,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Kayathar Outskirts (5.04 km north via NH44); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Sentharapatti",
@@ -1280,7 +1510,109 @@
       "raw_sch": 2.75493974701101,
       "hosp_need_idx": 57.6,
       "school_need_idx": 100.0,
-      "combined_need_idx": 73.1
+      "combined_need_idx": 73.1,
+      "list1_online_listings": [
+        {
+          "status": "0 Large Online Listings",
+          "title": "No 0.5+ Acre Parcels Online in Sentharapatti / Gangavalli",
+          "size": "Small house plots only",
+          "price": "Use TNRERA Aggregators / List 2 Direct Outreach",
+          "source": "99acres / RealEstateIndia check",
+          "note": "Portal searches only surface distant Attur parcels (>18 km away); direct farmer/landowner outreach on MDR-455 & SH-30 is essential."
+        }
+      ],
+      "list1_tnrera_count": 6,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/7/LO/0526/2026",
+          "type": "Layout",
+          "promoter": "Mr K Selvam",
+          "sf_no": "323/12 , 323/13",
+          "village": "Nagiyampatty",
+          "plots": 16,
+          "dist_km": 5.2,
+          "lat": 11.46619,
+          "lon": 78.48408,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/16/LO/2671/2026",
+          "type": "Layout",
+          "promoter": "A. Mohamed Mohaideen",
+          "sf_no": "914/1A2, 5B, 7, 8, 9, 914/11",
+          "village": "Thalugai",
+          "plots": 40,
+          "dist_km": 12.4,
+          "lat": 11.3324,
+          "lon": 78.48157,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TN/07/Layout/0182/2022",
+          "type": "Layout",
+          "promoter": "Thiru. M.Ramasamy",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Gangavalli",
+          "plots": 38,
+          "dist_km": 12.5,
+          "lat": 11.4708,
+          "lon": 78.63127,
+          "exact_gps": false
+        },
+        {
+          "reg_no": "TN/07/Layout/9572/2022",
+          "type": "Layout",
+          "promoter": "Tvl. P.Kavitha and Sasikumar",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Sentharapatti",
+          "plots": 38,
+          "dist_km": 12.5,
+          "lat": 11.4708,
+          "lon": 78.63127,
+          "exact_gps": false
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "MDR455 / Thedavoor - Thammampatty Road (2.06 km North-West)",
+          "village": "Kondayampalli",
+          "dist_km": 2.06,
+          "direction": "North-West",
+          "lat": 11.44948,
+          "lon": 78.50674,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on MDR455 / Thedavoor - Thammampatty Road (2.06 km north-west of Sentharapatti center, Kondayampalli village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "MDR455 / Thedavoor - Thammampatty Road (2.24 km North)",
+          "village": "Kondayampalli",
+          "dist_km": 2.24,
+          "direction": "North",
+          "lat": 11.45701,
+          "lon": 78.52758,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on MDR455 / Thedavoor - Thammampatty Road (2.24 km north of Sentharapatti center, Kondayampalli village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "Tertiary Approach Road — Manmalai Nudupatty Belt (3.66 km South)",
+          "village": "Manmalai Nudupatty",
+          "dist_km": 3.66,
+          "direction": "South",
+          "lat": 11.4046,
+          "lon": 78.52043,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Manmalai Nudupatty (3.66 km south via Tertiary Approach Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Denkanikottai",
@@ -1324,7 +1656,130 @@
       "raw_sch": 1.6998661491778388,
       "hosp_need_idx": 50.2,
       "school_need_idx": 69.7,
-      "combined_need_idx": 58.3
+      "combined_need_idx": 58.3,
+      "list1_online_listings": [
+        {
+          "status": "Active Online Listing",
+          "title": "4.40 Acres Road-Access Agricultural Land — Denkanikottai",
+          "size": "4.40 Acres",
+          "price": "~₹1.65 Cr (~₹37.5L/acre)",
+          "source": "RealEstateIndia (Denkanikottai)",
+          "note": "Well-sized contiguous tract on the Denkanikottai–Thally/Kelamangalam belt for K-12 campus or hospital."
+        },
+        {
+          "status": "Active Online Listing",
+          "title": "7.00 Acres Contiguous Tract — Denkanikottai Belt",
+          "size": "7.00 Acres (3,04,922 sq.ft)",
+          "price": "~₹4.50 Cr (~₹147/sq.ft)",
+          "source": "99acres (Denkanikottai)",
+          "note": "Single-block acreage large enough for an integrated Hospital + K-12 School campus."
+        }
+      ],
+      "list1_tnrera_count": 15,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/30/LO/3913/2026",
+          "type": "Layout",
+          "promoter": "1.Mr.R.CHETAN",
+          "sf_no": "742/2C2,742/2D",
+          "village": "Noganoor",
+          "plots": 19,
+          "dist_km": 1.1,
+          "lat": 12.52215,
+          "lon": 77.78348,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/30/LO/0844/2026",
+          "type": "Layout",
+          "promoter": "M/s. Swarna Five Properties and Developers – Owner and ",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Noganoor",
+          "plots": 186,
+          "dist_km": 1.2,
+          "lat": 12.52507,
+          "lon": 77.78147,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/30/LO/0089/2026",
+          "type": "Layout",
+          "promoter": "Mr.D.J.BHUVANESHA",
+          "sf_no": "827 at Noganoor Village & Panchayat, D",
+          "village": "Noganoor",
+          "plots": 47,
+          "dist_km": 1.7,
+          "lat": 12.52221,
+          "lon": 77.77741,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/30/LO/2051/2026",
+          "type": "Layout",
+          "promoter": "Mr. M. MADESH",
+          "sf_no": "90/1A2 90/1A3 91/1A1D And 91/2",
+          "village": "Ulimangalam",
+          "plots": 29,
+          "dist_km": 2.1,
+          "lat": 12.53435,
+          "lon": 77.77442,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "SH17A / Hosur - Denkanikottai Road (2.64 km North)",
+          "village": "Bennangur",
+          "dist_km": 2.64,
+          "direction": "North",
+          "lat": 12.55009,
+          "lon": 77.78607,
+          "local_450m_pop": 819,
+          "land_type": "Uncongested Peri-Urban Highway Edge",
+          "rationale": "Direct ambulance & TNSTC bus frontage on SH17A / Hosur - Denkanikottai Road (2.64 km north of Denkanikottai center, Bennangur village limits); 819 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "MDR91 / Denkanikottai - Kelamangalam - Uddanapalli Road (2.17 km North-East)",
+          "village": "Bennangur",
+          "dist_km": 2.17,
+          "direction": "North-East",
+          "lat": 12.54148,
+          "lon": 77.80616,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on MDR91 / Denkanikottai - Kelamangalam - Uddanapalli Road (2.17 km north-east of Denkanikottai center, Bennangur village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "MDR588 / Denkanikottai - Anchety - Natrampalayam Road — Sarandapalli Belt (4.94 km South)",
+          "village": "Sarandapalli",
+          "dist_km": 4.94,
+          "direction": "South",
+          "lat": 12.48556,
+          "lon": 77.77603,
+          "local_450m_pop": 106,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Sarandapalli (4.94 km south via MDR588 / Denkanikottai - Anchety - Natrampalayam Road); low built-up density (106 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "Tertiary Approach Road — Arasakuppam Belt (3.92 km North-East)",
+          "village": "Arasakuppam",
+          "dist_km": 3.92,
+          "direction": "North-East",
+          "lat": 12.54605,
+          "lon": 77.82294,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Arasakuppam (3.92 km north-east via Tertiary Approach Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Thathaiyangarpet",
@@ -1368,7 +1823,122 @@
       "raw_sch": 2.445620733794573,
       "hosp_need_idx": 37.3,
       "school_need_idx": 100.0,
-      "combined_need_idx": 54.4
+      "combined_need_idx": 54.4,
+      "list1_online_listings": [
+        {
+          "status": "1 Corridor Listing (6 km out)",
+          "title": "1.11 Acres Agricultural Frontage — Musiri–Thathaiyangarpet Road",
+          "size": "1.11 Acres",
+          "price": "~₹14.4 Lakh (verify currency)",
+          "source": "99acres (SH-161 belt)",
+          "note": "Zero commercial listings inside town; low land prices along SH-161 / MDR-277 allow economical 4–6 acre direct assembly."
+        }
+      ],
+      "list1_tnrera_count": 8,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TN/16/Layout/0534/2024",
+          "type": "Layout",
+          "promoter": "Tvl. 1) M.Soundhar and 2) S.Vengudusamy",
+          "sf_no": "172/1",
+          "village": "Devanoor",
+          "plots": 15,
+          "dist_km": 2.5,
+          "lat": 11.10031,
+          "lon": 78.44047,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TN/16/Layout/0533/2024",
+          "type": "Layout",
+          "promoter": "Tvl. 1) P.Sarath Pandian and 2) C.Lakshmi",
+          "sf_no": "698/2B, 698/3, 698/4B1, 698/4B2, 698/5",
+          "village": "Mahadevi",
+          "plots": 51,
+          "dist_km": 5.7,
+          "lat": 11.14518,
+          "lon": 78.40358,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/16/LO/2774/2026",
+          "type": "Layout",
+          "promoter": "CHANDRASEKARAN",
+          "sf_no": "995/1, 995/2A, 995/3A",
+          "village": "Thathaiyangarpet",
+          "plots": 41,
+          "dist_km": 8.5,
+          "lat": 11.16159,
+          "lon": 78.3833,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/16/LO/1611/2026",
+          "type": "Layout",
+          "promoter": "G SENTHILKUMAR",
+          "sf_no": "390/1",
+          "village": "Serugudi",
+          "plots": 66,
+          "dist_km": 8.8,
+          "lat": 11.04933,
+          "lon": 78.41607,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "SH161 / Namakkal - Kannanur Road (1.98 km South-East)",
+          "village": "Tandavampatti",
+          "dist_km": 1.98,
+          "direction": "South-East",
+          "lat": 11.10853,
+          "lon": 78.46229,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on SH161 / Namakkal - Kannanur Road (1.98 km south-east of Thathaiyangarpet center, Tandavampatti village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "MDR277 / Musiri - Thathaiyangarpettai - Eragudy - Murugur Road (1.35 km South-West)",
+          "village": "Wearers Colony",
+          "dist_km": 1.35,
+          "direction": "South-West",
+          "lat": 11.11006,
+          "lon": 78.44479,
+          "local_450m_pop": 551,
+          "land_type": "Uncongested Peri-Urban Highway Edge",
+          "rationale": "Direct ambulance & TNSTC bus frontage on MDR277 / Musiri - Thathaiyangarpettai - Eragudy - Murugur Road (1.35 km south-west of Thathaiyangarpet center, Wearers Colony village limits); 551 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "Tertiary Approach Road — Moruppatti Belt (4.75 km North)",
+          "village": "Moruppatti",
+          "dist_km": 4.75,
+          "direction": "North",
+          "lat": 11.1642,
+          "lon": 78.44997,
+          "local_450m_pop": 0,
+          "land_type": "Mapped Agricultural / Dryland Fields",
+          "rationale": "Quiet contiguous agricultural fields at Moruppatti (4.75 km north via Tertiary Approach Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "SH161 / Namakkal - Kannanur Road — Sakkampatti Belt (4.16 km South-East)",
+          "village": "Sakkampatti",
+          "dist_km": 4.16,
+          "direction": "South-East",
+          "lat": 11.10162,
+          "lon": 78.48202,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Sakkampatti (4.16 km south-east via SH161 / Namakkal - Kannanur Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Vellakovil",
@@ -1412,7 +1982,122 @@
       "raw_sch": 1.567008423570192,
       "hosp_need_idx": 43.4,
       "school_need_idx": 64.2,
-      "combined_need_idx": 51.8
+      "combined_need_idx": 51.8,
+      "list1_online_listings": [
+        {
+          "status": "Small Highway Plots Only (<0.25 Acre)",
+          "title": "Main-Road Overlooking Plot (2-Side Open) — Vellakovil",
+          "size": "8,053 sq.ft (~0.18 Acre)",
+          "price": "~₹43.5 Lakh (~₹540/sq.ft)",
+          "source": "99acres (Vellakoil, Tiruppur)",
+          "note": "Online portals only carry 2,400–8,053 sq.ft plots; for 3–6 acres on NH-81 / SH-197, approach adjacent dryland patta holders directly (List 2)."
+        }
+      ],
+      "list1_tnrera_count": 6,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/32/LO/2578/2026",
+          "type": "Layout",
+          "promoter": "LATHA",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Vellakoil",
+          "plots": 8,
+          "dist_km": 2.1,
+          "lat": 10.93805,
+          "lon": 77.72321,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/32/LO/0254/2026",
+          "type": "Layout",
+          "promoter": "S SUGANTHI",
+          "sf_no": "1234/B2A2",
+          "village": "Vellakovil",
+          "plots": 33,
+          "dist_km": 5.2,
+          "lat": 10.90408,
+          "lon": 77.72321,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/32/LO/0634/2026",
+          "type": "Layout",
+          "promoter": "M/s. VESBA PROMOTERS LLP",
+          "sf_no": "169, 170/2, 171/1C1, 178/1A2 and 178/3",
+          "village": "Pachapalayam",
+          "plots": 338,
+          "dist_km": 9.2,
+          "lat": 10.96877,
+          "lon": 77.62553,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/10/BLG/0008/2026",
+          "type": "Building",
+          "promoter": "E SARAVANAN and JAGANATHAN",
+          "sf_no": "517/1B2",
+          "village": "Vellakovil",
+          "plots": 45,
+          "dist_km": 9.2,
+          "lat": 11.02977,
+          "lon": 77.69316,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "SH197 / Vellakovil - Akkaraipalayam - Mulanur Road (2.52 km South-West)",
+          "village": "Velakavundanpalaiyam",
+          "dist_km": 2.52,
+          "direction": "South-West",
+          "lat": 10.92767,
+          "lon": 77.69659,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on SH197 / Vellakovil - Akkaraipalayam - Mulanur Road (2.52 km south-west of Vellakovil center, Velakavundanpalaiyam village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "SH84A / Erode - Muthur - Vellakovil - Mulanur Road (2.92 km South-East)",
+          "village": "Vellakovil Outskirts",
+          "dist_km": 2.92,
+          "direction": "South-East",
+          "lat": 10.92644,
+          "lon": 77.72275,
+          "local_450m_pop": 400,
+          "land_type": "Uncongested Peri-Urban Highway Edge",
+          "rationale": "Direct ambulance & TNSTC bus frontage on SH84A / Erode - Muthur - Vellakovil - Mulanur Road (2.92 km south-east of Vellakovil center, Vellakovil Outskirts village limits); 400 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "MDR886 / Nathakkadaiyur - Uthamapalayam Road — Attampalayam Belt (5.14 km South-West)",
+          "village": "Attampalayam",
+          "dist_km": 5.14,
+          "direction": "South-West",
+          "lat": 10.92821,
+          "lon": 77.66461,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Attampalayam (5.14 km south-west via MDR886 / Nathakkadaiyur - Uthamapalayam Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "Tertiary Approach Road — Velakavundanpalaiyam Belt (3.31 km North-West)",
+          "village": "Velakavundanpalaiyam",
+          "dist_km": 3.31,
+          "direction": "North-West",
+          "lat": 10.97432,
+          "lon": 77.69288,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Velakavundanpalaiyam (3.31 km north-west via Tertiary Approach Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Kundadam",
@@ -1456,7 +2141,94 @@
       "raw_sch": 1.1963238616722902,
       "hosp_need_idx": 51.0,
       "school_need_idx": 49.1,
-      "combined_need_idx": 50.0
+      "combined_need_idx": 50.0,
+      "list1_online_listings": [
+        {
+          "status": "Active Online Listing",
+          "title": "10.0 Acres Fenced Dryland (2 Borewells) — Kundadam",
+          "size": "10.0 Acres (48,400 sq.yd)",
+          "price": "~₹3.50 Cr (~₹35L/acre)",
+          "source": "99acres (Kundadam, Tiruppur)",
+          "note": "Fenced single-owner 10-acre parcel with water — ideal for a combined Hospital + K-12 School campus."
+        },
+        {
+          "status": "Active Online Listing",
+          "title": "5.00 Acres Road-Accessible Farm Land — Kundadam",
+          "size": "5.00 Acres (2,18,000 sq.ft)",
+          "price": "~₹2.30 Cr (~₹105/sq.ft)",
+          "source": "99acres (Kundadam)",
+          "note": "5-acre parcel suited for CBSE school or 75-bed secondary hospital."
+        }
+      ],
+      "list1_tnrera_count": 1,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/32/LO/2430/2026",
+          "type": "Layout",
+          "promoter": "V.Nagarajan",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Kurukkapalayam",
+          "plots": 37,
+          "dist_km": 11.2,
+          "lat": 10.9439,
+          "lon": 77.48604,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "NH381 / Oddanchatram - Dharapuram - Tiruppur Road (2.82 km North-East)",
+          "village": "Vengipalayam",
+          "dist_km": 2.82,
+          "direction": "North-East",
+          "lat": 10.87087,
+          "lon": 77.46271,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on NH381 / Oddanchatram - Dharapuram - Tiruppur Road (2.82 km north-east of Kundadam center, Vengipalayam village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "NH381 / Oddanchatram - Dharapuram - Tiruppur Road (3.76 km South-East)",
+          "village": "SuriyaNallur",
+          "dist_km": 3.76,
+          "direction": "South-East",
+          "lat": 10.82855,
+          "lon": 77.47249,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on NH381 / Oddanchatram - Dharapuram - Tiruppur Road (3.76 km south-east of Kundadam center, SuriyaNallur village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "SH174A / Palladam - Dharapuram Road — Rudhravathi Belt (4.13 km North-West)",
+          "village": "Rudhravathi",
+          "dist_km": 4.13,
+          "direction": "North-West",
+          "lat": 10.86583,
+          "lon": 77.41195,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Rudhravathi (4.13 km north-west via SH174A / Palladam - Dharapuram Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "O3267 / Kundadam - Govindapuram road — Kundadam Outskirts Belt (4.18 km South-West)",
+          "village": "Kundadam Outskirts",
+          "dist_km": 4.18,
+          "direction": "South-West",
+          "lat": 10.81644,
+          "lon": 77.43091,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Kundadam Outskirts (4.18 km south-west via O3267 / Kundadam - Govindapuram road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Pernampattu",
@@ -1500,7 +2272,117 @@
       "raw_sch": 1.570779774969906,
       "hosp_need_idx": 22.7,
       "school_need_idx": 64.4,
-      "combined_need_idx": 33.6
+      "combined_need_idx": 33.6,
+      "list1_online_listings": [
+        {
+          "status": "Active Online Listing",
+          "title": "3.74 Acres Main-Road Frontage — Kothamarikuppam (Next to Palar Agri College)",
+          "size": "3.74 Acres (EB + Open Well)",
+          "price": "~₹3.15 Cr (~₹84L/acre)",
+          "source": "99acres (Pernambut, Gudiyatham Rd)",
+          "note": "Main-road frontage adjoining Palar Agricultural College — prime institutional fit."
+        },
+        {
+          "status": "Active Online Listing",
+          "title": "2.88 Acres Convertible Highway Parcel — Pernambut",
+          "size": "2.88 Acres",
+          "price": "~₹2.16 Cr (~₹75L/acre)",
+          "source": "99acres (Pernambut)",
+          "note": "Seller notes suitability for commercial/institutional conversion (fits 60–100 bed hospital)."
+        }
+      ],
+      "list1_tnrera_count": 15,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/5/LO/2630/2026",
+          "type": "Layout",
+          "promoter": "G.K.Ashokkumar",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Chinnathamalcheruvu",
+          "plots": 62,
+          "dist_km": 0.4,
+          "lat": 12.933,
+          "lon": 78.717,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/5/LO/1822/2026",
+          "type": "Layout",
+          "promoter": "S Balaji",
+          "sf_no": "141/1 and 141/2",
+          "village": "Erikuthi",
+          "plots": 26,
+          "dist_km": 1.6,
+          "lat": 12.92795,
+          "lon": 78.73088,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/5/LO/4206/2026",
+          "type": "Layout",
+          "promoter": "RT GOKULRAJ",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Machambuttu",
+          "plots": 43,
+          "dist_km": 8.0,
+          "lat": 12.86487,
+          "lon": 78.70682,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/37/LO/3305/2026",
+          "type": "Layout",
+          "promoter": "G.SELVAM",
+          "sf_no": "298/2A2",
+          "village": "Kailashagiri",
+          "plots": 47,
+          "dist_km": 8.7,
+          "lat": 12.85874,
+          "lon": 78.70616,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "Tertiary Approach Road (2.07 km South-West)",
+          "village": "Bharathi Nagar",
+          "dist_km": 2.07,
+          "direction": "South-West",
+          "lat": 12.92507,
+          "lon": 78.70391,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on Tertiary Approach Road (2.07 km south-west of Pernampattu center, Bharathi Nagar village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "Tertiary Approach Road (1.83 km South-East)",
+          "village": "Pernambut",
+          "dist_km": 1.83,
+          "direction": "South-East",
+          "lat": 12.92229,
+          "lon": 78.72691,
+          "local_450m_pop": 1017,
+          "land_type": "Uncongested Peri-Urban Highway Edge",
+          "rationale": "Direct ambulance & TNSTC bus frontage on Tertiary Approach Road (1.83 km south-east of Pernampattu center, Pernambut village limits); 1017 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "Tertiary Approach Road — Kokkalur Belt (4.93 km North)",
+          "village": "Kokkalur",
+          "dist_km": 4.93,
+          "direction": "North",
+          "lat": 12.97811,
+          "lon": 78.73532,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Kokkalur (4.93 km north via Tertiary Approach Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Uthangarai",
@@ -1544,7 +2426,130 @@
       "raw_sch": 0.8898689869485426,
       "hosp_need_idx": 27.9,
       "school_need_idx": 36.5,
-      "combined_need_idx": 31.6
+      "combined_need_idx": 31.6,
+      "list1_online_listings": [
+        {
+          "status": "Active Online Listing",
+          "title": "6.00 Acres Residential-Zone Tract — Uthangarai",
+          "size": "~6.00 Acres",
+          "price": "~₹2.20 Cr (~₹36.7L/acre)",
+          "source": "99acres (Uthangarai, Krishnagiri)",
+          "note": "6-acre tract near Uthangarai suited for K-12 school + playground."
+        },
+        {
+          "status": "Active Online Listing",
+          "title": "4.75 Acres Road-Frontage Parcel (+0.5 Ac Access) — Uthangarai",
+          "size": "4.75 Acres",
+          "price": "~₹6.00 Cr (~₹1.26 Cr/acre)",
+          "source": "99acres (Uthangarai)",
+          "note": "High-visibility road frontage suited for a secondary multi-specialty hospital."
+        }
+      ],
+      "list1_tnrera_count": 6,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/30/LO/2780/2026",
+          "type": "Layout",
+          "promoter": "S VIJAYAN",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Perumalkuppam",
+          "plots": 34,
+          "dist_km": 5.0,
+          "lat": 12.26289,
+          "lon": 78.48933,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/6/LO/2089/2026",
+          "type": "Layout",
+          "promoter": "M.Nanthakumar and Gopi",
+          "sf_no": "19/2, 19/3B1B",
+          "village": "Phudupalayam",
+          "plots": 88,
+          "dist_km": 6.3,
+          "lat": 12.21105,
+          "lon": 78.52156,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/30/LO/4344/2026",
+          "type": "Layout",
+          "promoter": "T.Govindan",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Pavakkal",
+          "plots": 51,
+          "dist_km": 8.8,
+          "lat": 12.19808,
+          "lon": 78.5769,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/30/LO/0859/2026",
+          "type": "Layout",
+          "promoter": "ELANCHELIAN",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Kurugappatti",
+          "plots": 6,
+          "dist_km": 8.8,
+          "lat": 12.25652,
+          "lon": 78.61517,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "NH77 (2.63 km North-West)",
+          "village": "Uttangarai",
+          "dist_km": 2.63,
+          "direction": "North-West",
+          "lat": 12.27965,
+          "lon": 78.5158,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on NH77 (2.63 km north-west of Uthangarai center, Uttangarai village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "NH77 (1.01 km North-East)",
+          "village": "Uttangarai",
+          "dist_km": 1.01,
+          "direction": "North-East",
+          "lat": 12.27191,
+          "lon": 78.54235,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on NH77 (1.01 km north-east of Uthangarai center, Uttangarai village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "NH77 — Samalpatti Belt (4.5 km North-West)",
+          "village": "Samalpatti",
+          "dist_km": 4.5,
+          "direction": "North-West",
+          "lat": 12.28996,
+          "lon": 78.50214,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Samalpatti (4.5 km north-west via NH77); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "NH179A / Salem - Thirupathur - Vaniyambadi Road — Uttangarai Belt (4.68 km North)",
+          "village": "Uttangarai",
+          "dist_km": 4.68,
+          "direction": "North",
+          "lat": 12.30805,
+          "lon": 78.53877,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Uttangarai (4.68 km north via NH179A / Salem - Thirupathur - Vaniyambadi Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Poompuhar (Kaveripoompattinam)",
@@ -1588,7 +2593,110 @@
       "raw_sch": 0.5325318111985166,
       "hosp_need_idx": 21.8,
       "school_need_idx": 21.8,
-      "combined_need_idx": 21.8
+      "combined_need_idx": 21.8,
+      "list1_online_listings": [
+        {
+          "status": "0 Town Listings (Corridor 10–14 km out)",
+          "title": "1.40 Acres / 6.40 Acres — Sirkazhi–Tharangambadi Belt",
+          "size": "1.40 Ac (₹63L) & 6.40 Ac (₹6 Cr)",
+          "price": "₹45L – ₹93L/acre",
+          "source": "99acres (Coastal belt)",
+          "note": "Zero online listings inside PIN 609105; approach non-CRZ inland plots >800m west of shoreline along SH-22 (Melaiyur/Thiruvengadu road)."
+        }
+      ],
+      "list1_tnrera_count": 3,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/11/LO/1184/2026",
+          "type": "Layout",
+          "promoter": "M/s.PRAGATHI COMMUNITIES LLP GOWTHAM AND JOHN KISHORE",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Kurudampalayam",
+          "plots": 42,
+          "dist_km": 8.4,
+          "lat": 11.09408,
+          "lon": 79.92226,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/38/LO/1758/2026",
+          "type": "Layout",
+          "promoter": "SANKAR",
+          "sf_no": "264/9E, 9F, 10B, 11, 14",
+          "village": "Keelasattanathapuram",
+          "plots": 57,
+          "dist_km": 8.7,
+          "lat": 11.18662,
+          "lon": 79.7988,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/38/LO/1693/2026",
+          "type": "Layout",
+          "promoter": "P.Veerabalan",
+          "sf_no": "Per DTCP/TNRERA Layout Plan",
+          "village": "Keelasattanathapuram",
+          "plots": 46,
+          "dist_km": 8.7,
+          "lat": 11.18633,
+          "lon": 79.79936,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "Tertiary Approach Road (2.03 km South-West)",
+          "village": "Chidambarapakkam",
+          "dist_km": 2.03,
+          "direction": "South-West",
+          "lat": 11.11467,
+          "lon": 79.84383,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on Tertiary Approach Road (2.03 km south-west of Poompuhar (Kaveripoompattinam) center, Chidambarapakkam village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "Tertiary Approach Road (3.38 km South-West)",
+          "village": "Kumarakudi",
+          "dist_km": 3.38,
+          "direction": "South-West",
+          "lat": 11.10324,
+          "lon": 79.83911,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on Tertiary Approach Road (3.38 km south-west of Poompuhar (Kaveripoompattinam) center, Kumarakudi village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "Tertiary Approach Road — Sanganti Belt (4.54 km South-West)",
+          "village": "Sanganti",
+          "dist_km": 4.54,
+          "direction": "South-West",
+          "lat": 11.0996,
+          "lon": 79.82624,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Sanganti (4.54 km south-west via Tertiary Approach Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "Tertiary Approach Road — Vadakattalai Belt (4.84 km West)",
+          "village": "Vadakattalai",
+          "dist_km": 4.84,
+          "direction": "West",
+          "lat": 11.12384,
+          "lon": 79.81051,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Vadakattalai (4.84 km west via Tertiary Approach Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     },
     {
       "town": "Pennadam",
@@ -1632,7 +2740,109 @@
       "raw_sch": 0.47328414784394246,
       "hosp_need_idx": 20.7,
       "school_need_idx": 19.4,
-      "combined_need_idx": 20.1
+      "combined_need_idx": 20.1,
+      "list1_online_listings": [
+        {
+          "status": "0 Large Online Listings",
+          "title": "Small Residential Plots Only (Trichy–Pennadam Road)",
+          "size": "1,200–2,400 sq.ft plots only",
+          "price": "Use TNRERA Aggregators / List 2 Direct Outreach",
+          "source": "99acres (Pennadam, Cuddalore)",
+          "note": "Zero multi-acre parcels online within 6 km; approach DTCP layout promoters or SH-141 / MDR-1118 dryland farmers directly."
+        }
+      ],
+      "list1_tnrera_count": 11,
+      "list1_tnrera_parcels": [
+        {
+          "reg_no": "TNRERA/3/LO/3734/2026",
+          "type": "Layout",
+          "promoter": "V.Vivek",
+          "sf_no": "164/2, 164/6A, 164/7B and 165/1B1A",
+          "village": "Pennadam",
+          "plots": 78,
+          "dist_km": 0.8,
+          "lat": 11.40864,
+          "lon": 79.24594,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/3/LO/1177/2026",
+          "type": "Layout",
+          "promoter": "Velmurugan And Muhamad anvardeen (Power Agent Of Muthuv",
+          "sf_no": "8/4B1B",
+          "village": "Gudalore Panchayat and",
+          "plots": 12,
+          "dist_km": 4.2,
+          "lat": 11.39531,
+          "lon": 79.20429,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/3/LO/4037/2026",
+          "type": "Layout",
+          "promoter": "A.Prakash",
+          "sf_no": "1/1A, 1/1B, 1/2A, Neivasal Village, Th",
+          "village": "Neivasal",
+          "plots": 66,
+          "dist_km": 7.1,
+          "lat": 11.3842,
+          "lon": 79.17984,
+          "exact_gps": true
+        },
+        {
+          "reg_no": "TNRERA/3/LO/2395/2026",
+          "type": "Layout",
+          "promoter": "R. RAMESH",
+          "sf_no": "urvey no",
+          "village": "Kodikalam",
+          "plots": 51,
+          "dist_km": 7.4,
+          "lat": 11.39367,
+          "lon": 79.17436,
+          "exact_gps": true
+        }
+      ],
+      "list2_direct_approach": [
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "MDR1118 / Eraiyur - Kandappankurichi - Nallur Road (3.04 km West)",
+          "village": "Siluppanur",
+          "dist_km": 3.04,
+          "direction": "West",
+          "lat": 11.40537,
+          "lon": 79.21402,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on MDR1118 / Eraiyur - Kandappankurichi - Nallur Road (3.04 km west of Pennadam center, Siluppanur village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "Hospital",
+          "use_type": "Hospital Frontage Zone (2–4 Acres)",
+          "corridor": "MDR1118 / Eraiyur - Kandappankurichi - Nallur Road (3.62 km North-West)",
+          "village": "Konur",
+          "dist_km": 3.62,
+          "direction": "North-West",
+          "lat": 11.42865,
+          "lon": 79.22144,
+          "local_450m_pop": 0,
+          "land_type": "Open Agricultural Highway Frontage",
+          "rationale": "Direct ambulance & TNSTC bus frontage on MDR1118 / Eraiyur - Kandappankurichi - Nallur Road (3.62 km north-west of Pennadam center, Konur village limits); 0 residents within 450m confirms open roadside frontage outside bazaar traffic."
+        },
+        {
+          "facility": "School",
+          "use_type": "K-12 School Campus Zone (4–8 Acres)",
+          "corridor": "SH141 / Virudhachalam - Tholudur Road — Kosapallam Belt (5.0 km North-East)",
+          "village": "Kosapallam",
+          "dist_km": 5.0,
+          "direction": "North-East",
+          "lat": 11.42853,
+          "lon": 79.27935,
+          "local_450m_pop": 0,
+          "land_type": "Open Unbuilt Agricultural Belt",
+          "rationale": "Quiet contiguous agricultural fields at Kosapallam (5.0 km north-east via SH141 / Virudhachalam - Tholudur Road); low built-up density (0 pop in 450m) suited to approach 1–3 patta landowners for a 4–8 acre CBSE campus + playground."
+        }
+      ]
     }
   ]
 }
