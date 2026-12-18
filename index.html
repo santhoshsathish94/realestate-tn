@@ -793,13 +793,19 @@ const TAB_MAP = { why: "why", need: "why", online: "online", list1: "online", of
 let currentDetailTab = TAB_MAP[rawTab] || "why";
 const matchedInit = DATA.top_towns.find(t => t.town.toLowerCase().includes(qTown) || t.pin === qTown);
 let selectedPin = matchedInit ? townKey(matchedInit) : townKey(DATA.top_towns[0]);
+let userInteracted = false;
+
+function buildTownUrl(t) {
+  const url = new URL(window.location.origin + window.location.pathname);
+  url.searchParams.set("town", t.pin);
+  url.searchParams.set("tab", currentDetailTab);
+  return url.toString();
+}
 
 function updateUrl(t) {
+  if (!userInteracted) return;
   try {
-    const url = new URL(window.location.href);
-    url.searchParams.set("town", t.pin);
-    url.searchParams.set("tab", currentDetailTab);
-    window.history.replaceState({}, "", url);
+    window.history.replaceState({}, "", buildTownUrl(t));
   } catch (_) {}
 }
 
@@ -825,7 +831,8 @@ async function shareOrCopy(title, url, btn, copiedLabel) {
 }
 
 document.getElementById("shareAtlasBtn").addEventListener("click", function() {
-  shareOrCopy("Tamil Nadu Combined-Need Atlas", window.location.href, this, "Copied Link!");
+  const cleanRootUrl = window.location.origin + window.location.pathname;
+  shareOrCopy("Tamil Nadu Combined-Need Atlas", cleanRootUrl, this, "Copied Link!");
 });
 
 function buildDetailMarkup(t, suffix) {
@@ -966,12 +973,15 @@ function buildDetailMarkup(t, suffix) {
 function bindShareTriggers(root) {
   root.querySelectorAll(".share-town-trigger").forEach(btn => {
     btn.addEventListener("click", function() {
-      const tname = this.getAttribute("data-town") || "Town";
-      shareOrCopy(`${tname} — Tamil Nadu Combined-Need Atlas`, window.location.href, this, "Copied Link!");
+      const t = getSelectedTown();
+      const tname = this.getAttribute("data-town") || (t ? t.town : "Town");
+      const shareUrl = t ? buildTownUrl(t) : window.location.href;
+      shareOrCopy(`${tname} — Tamil Nadu Combined-Need Atlas`, shareUrl, this, "Copied Link!");
     });
   });
   root.querySelectorAll(".d-subtab").forEach(tab => {
     tab.addEventListener("click", function() {
+      userInteracted = true;
       currentDetailTab = this.getAttribute("data-dtab");
       if (currentDetailTab === "online" || currentDetailTab === "offline") {
         setMapScope("town", true);
@@ -1322,6 +1332,7 @@ function renderList() {
   }).join("");
   list.querySelectorAll(".town-row").forEach(el => {
     el.addEventListener("click", () => {
+      userInteracted = true;
       selectedPin = el.getAttribute("data-key");
       mapScope = "town";
       document.getElementById("btnScopeState").classList.remove("active");
@@ -1364,9 +1375,6 @@ document.querySelectorAll(".m-tab").forEach(tab => {
 });
 
 renderAll(true);
-if (qTown && matchedInit && isMobileViewport()) {
-  openMobileSheet(matchedInit);
-}
 </script>
 </body>
 </html>
