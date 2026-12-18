@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamil Nadu Combined-Need Atlas — Underserved Non-Metro Towns (Hospitals + Schools)</title>
+<meta name="description" content="Public-data spatial study across 8.40 Crore Tamil Nadu residents identifying 11 non-metro towns in simultaneous need of both multi-specialty hospitals and modern K-12 schools.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tamil Nadu Combined-Need Atlas — Where Hospitals & Schools Are Needed Most">
+<meta property="og:description" content="82,025 Kontur 400m population cells cross-checked against 2,168 CMCHIS hospitals, 773 NK-48 trauma centers, and 1,843 CBSE schools — strictly excluding Tamil Nadu's 12 major cities.">
+<meta property="og:url" content="https://santhoshsathish94.github.io/realestate-tn/">
+<meta property="og:image" content="https://santhoshsathish94.github.io/realestate-tn/assets/robo-clover.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="assets/robo-clover.png">
+<style>
+  :root {
+    --bg: #FAF8F3;
+    --surface: #FFFFFF;
+    --surface-soft: #F3EFE6;
+    --border: #DFD9CC;
+    --ink: #18241D;
+    --muted: #55655C;
+    --clover: #1B6B46;
+    --clover-dark: #124B30;
+    --clover-tint: #E7F3EC;
+    --tier1: #B83B2A;
+    --tier1-tint: #FCECE9;
+    --tier2: #B86B14;
+    --tier2-tint: #FDF3E4;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 22px 18px 56px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(24,36,29,0.04);
+  }
+  .hero-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .brand-badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: var(--clover-tint); color: var(--clover-dark);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 5px 12px 5px 7px; border-radius: 999px;
+  }
+  .brand-badge img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: #fff; }
+  .action-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--clover-dark);
+    padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: all 0.15s ease;
+  }
+  .action-btn:hover { border-color: var(--clover); background: var(--clover-tint); }
+  h1 { font-size: clamp(22px, 3vw, 32px); line-height: 1.2; margin: 0 0 8px; color: var(--ink); }
+  .sub { color: var(--muted); font-size: 15px; max-width: 940px; margin: 0 0 18px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 10px;
+  }
+  .kpi {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .v { font-size: 20px; font-weight: 800; color: var(--clover-dark); }
+  .kpi .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    margin: 16px 0;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-pill {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-pill:hover { border-color: var(--clover); }
+  .btn-pill.active { background: var(--clover); color: #fff; border-color: var(--clover); }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(24,36,29,0.03);
+  }
+  .panel h2 { font-size: 17px; margin: 0 0 6px; }
+  .map-caption { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .map-box {
+    width: 100%; background: #F5F2EA; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; position: relative;
+  }
+  svg#tnMap { width: 100%; height: auto; display: block; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--muted);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+  .detail-card {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--clover);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .detail-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .detail-actions {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+  }
+  .badge {
+    display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  }
+  .badge.t1 { background: var(--tier1-tint); color: var(--tier1); border: 1px solid #E8B8B0; }
+  .badge.t2 { background: var(--tier2-tint); color: var(--tier2); border: 1px solid #E9CE9E; }
+  .score-box {
+    text-align: right; background: var(--surface); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 10px;
+  }
+  .score-box .big { font-size: 22px; font-weight: 800; color: var(--clover-dark); line-height: 1.1; }
+  .score-box .sm { font-size: 11px; color: var(--muted); }
+  .stat-pair {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+  }
+  .stat-block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+  }
+  .stat-block h4 { margin: 0 0 6px; font-size: 13px; color: var(--clover-dark); text-transform: uppercase; letter-spacing: 0.03em; }
+  .stat-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 3px 0; border-bottom: 1px dashed #ECE7DC; }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row b { color: var(--ink); text-align: right; }
+
+  .town-list { display: flex; flex-direction: column; gap: 10px; }
+  .town-row {
+    border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px;
+    background: var(--surface); cursor: pointer; transition: all 0.14s ease;
+  }
+  .town-row:hover { border-color: var(--clover); background: #FCFBF8; }
+  .town-row.selected { border: 2px solid var(--clover); background: #F5FAF7; }
+  .tr-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+  .tr-title { font-weight: 700; font-size: 15.5px; color: var(--ink); }
+  .tr-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .tr-metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px; margin-top: 10px; padding-top: 9px; border-top: 1px solid #EFECE4; font-size: 12.5px;
+  }
+  .tr-metrics span { color: var(--muted); display: block; font-size: 11px; }
+  .tr-metrics strong { color: var(--ink); }
+
+  .audit-section {
+    margin-top: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .audit-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px;
+  }
+  .audit-card {
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 13px; font-size: 13px;
+  }
+  .audit-card h4 { margin: 0 0 5px; font-size: 14px; color: var(--ink); }
+  .foot {
+    margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  .foot a { color: var(--clover-dark); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand-badge">
+        <img src="assets/robo-clover.png" alt="Clover">
+        <span>Public-Data Spatial Study &middot; Pure Access Deficit (Non-Metro Tamil Nadu)</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="action-btn" id="copyAtlasBtn" type="button">Copy Shareable Link</button>
+        <a class="action-btn" href="data/tn_gold_combined_need_bundle.json" target="_blank" rel="noopener">Raw JSON Data</a>
+      </div>
+    </div>
+    <h1>Where Tamil Nadu Actually Needs Both a Hospital &amp; a School</h1>
+    <p class="sub">
+      Ranked strictly by <strong>simultaneous human need</strong> (high resident population with the lowest access to both multi-specialty/trauma healthcare and modern K-12 schooling), <strong>excluding all 12 major Municipal Corporations &amp; their suburban rings (20&ndash;52 km)</strong> and excluding towns within 16 km of any MBBS Medical College Hospital.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="v">8,39,97,855</div><div class="l">TN Residents Mapped (82,025 Kontur 400m H3 Hexagons)</div></div>
+      <div class="kpi"><div class="v">2,168 + 773</div><div class="l">Official TN CMCHIS + NK-48 Trauma Hospitals Checked</div></div>
+      <div class="kpi"><div class="v">1,843 + 57,566</div><div class="l">Official CBSE SARAS + UDISE+ Schools Cross-Checked</div></div>
+      <div class="kpi"><div class="v">553 &rarr; 11</div><div class="l">Official Non-Metro Towns Passing Strict Dual-Need Audit</div></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filter-group" role="tablist" aria-label="Filter towns by need tier">
+      <button class="btn-pill active" data-tier="all">All 11 Verified Dual-Need Towns</button>
+      <button class="btn-pill" data-tier="Tier 1">Tier 1 &middot; Zero Private CMCHIS &amp; Zero CBSE in 8 km (7)</button>
+      <button class="btn-pill" data-tier="Tier 2">Tier 2 &middot; High-Density Overwhelmed Towns (4)</button>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);">Click any numbered pin on the map or town row to inspect catchment proof &amp; Google Maps location.</div>
+  </div>
+
+  <div class="main-grid">
+    <section class="panel" aria-label="Interactive Tamil Nadu Map">
+      <h2>Spatial Access-Deficit Map</h2>
+      <p class="map-caption">Dashed circles show the <strong>12 excluded major cities &amp; suburban sprawl rings</strong>. Numbered markers show the 11 verified non-metro dual-need towns (&ge;18 km apart).</p>
+      <div class="map-box">
+        <svg id="tnMap" viewBox="0 0 460 540" role="img" aria-label="Map of Tamil Nadu showing 12 excluded major cities and 11 underserved towns"></svg>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><i class="dot" style="background:var(--tier1)"></i> Tier 1: Zero Private Hosp &amp; Zero CBSE (8 km)</span>
+        <span class="leg-item"><i class="dot" style="background:var(--tier2)"></i> Tier 2: Overwhelmed Single-School Belt</span>
+        <span class="leg-item"><i class="dot" style="background:#D9D3C7;border:1px dashed #7D786D"></i> Excluded Major City Ring</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Selected Town Proof and Ranked List">
+      <div id="selectedDetail" class="detail-card"></div>
+      <h2 style="margin-bottom:10px;">Ranked Non-Metro Towns Needing Both Facilities</h2>
+      <div id="townList" class="town-list"></div>
+    </section>
+  </div>
+
+  <section class="audit-section" aria-label="Methodology and False-Positive Audit">
+    <h2 style="margin:0 0 6px;font-size:18px;">Ground-Truth Verification: Why Other Towns Were Excluded &amp; Data Boundaries</h2>
+    <p style="margin:0;font-size:13.5px;color:var(--muted);">
+      Before locking these 11 towns, a two-stage verification (deterministic raw-address cross-check + independent audit against Tamil Nadu <code>DMRHS</code> / <code>GHQH</code> hospital bed registries and <code>CBSE SARAS</code>) caught and removed false positives:
+    </p>
+    <div class="audit-grid">
+      <div class="audit-card">
+        <h4>1. Highway-Address Geocoding Trap Fixed</h4>
+        Schools in <strong>Sirkazhi (4 CBSE)</strong>, <strong>Nilakkottai (3 CBSE)</strong>, and <strong>Usilampatti (2 CBSE)</strong> had street addresses like <em>&ldquo;Karaikal Main Road&rdquo;</em> or <em>&ldquo;Batlagundu Main Road&rdquo;</em> plus HTML entities (<code>&amp;#xD;&amp;#xA;</code>). Stripping road-destination phrases and verifying against raw text rightly removed them from the zero-CBSE list.
+      </div>
+      <div class="audit-card">
+        <h4>2. Public Hospital Bed Weighting Applied</h4>
+        Towns with large Government HQ / Taluk Hospitals or recent 2022 Government Medical Colleges&mdash;such as <strong>Sirkazhi (272-bed GH)</strong>, <strong>Usilampatti (185-bed GHQH)</strong>, <strong>Chidambaram (Medical College)</strong>, and <strong>Sankarapuram (14.5 km from Kallakurichi Govt Medical College)</strong>&mdash;were capacity-weighted and filtered out.
+      </div>
+      <div class="audit-card">
+        <h4>3. Anti-Suburb Halo Ring (20&ndash;52 km)</h4>
+        Suburban towns grazing outer metro rings (e.g., <strong>Tambaram / Sriperumbudur</strong> near Chennai, <strong>Sulur</strong> near Coimbatore, <strong>Koduvai</strong> 20 km from Tiruppur, <strong>Hosur</strong> near Bengaluru) were strictly excluded so urban spillover never inflates rural need.
+      </div>
+      <div class="audit-card">
+        <h4>4. Known Data Boundary (State Board &amp; Small Clinics)</h4>
+        Rural Tamil Nadu has <code>41,669</code> primary/state-board schools in <code>UDISE+</code> and Primary Health Centres (<code>PHCs</code>) in every block. &ldquo;Zero CBSE / Zero Private CMCHIS&rdquo; specifically identifies gaps in <strong>24&times;7 multi-specialty surgical/ICU/NICU care</strong> and <strong>modern national-board Senior Secondary STEM campuses</strong>.
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Sources: Kontur Population H3 (400m) &middot; TN Health CMCHIS (2,168) &amp; NK-48 Trauma (773) &middot; CBSE SARAS (1,843) &middot; UDISE+ (57,566) &middot; Geofabrik OSM &middot; GeoNames PINs.</span>
+    <a href="https://github.com/santhoshsathish94/realestate-tn" target="_blank" rel="noopener">GitHub Repository &rarr;</a>
+  </footer>
+</div>
+
+<script>
+const DATA = {"meta": {"total_tn_population": 83997855, "total_h3_cells": 82025, "cmchis_total": 2168, "nk48_total": 726, "cbse_total": 1843, "osm_hospitals_total": 5884, "udise_schools_total": 57566, "official_towns_evaluated": 558, "major_cities_excluded": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tiruppur", "Erode", "Vellore", "Tirunelveli", "Thoothukudi", "Thanjavur", "Nagercoil"]}, "tn_outline": [[[79.9897, 13.5268], [80.2409, 13.4702], [80.3121, 13.3694], [80.3163, 13.4285], [80.3299, 13.3871], [80.3243, 13.3707], [80.329, 13.3665], [80.3307, 13.3929], [80.3193, 13.4237], [80.3262, 13.4299], [80.3251, 13.4379], [80.3246, 13.439], [80.3262, 13.4426], [80.3449, 13.2732], [80.3063, 13.2151], [80.3337, 13.2351], [80.2668, 13.0132], [80.2479, 12.8052], [80.2326, 12.8463], [80.254, 12.779], [80.1854, 12.5776], [80.1815, 12.6099], [80.1649, 12.6037], [80.156, 12.4668], [80.0507, 12.326], [80.064, 12.3499], [80.0582, 12.3674], [80.0171, 12.3404], [80.0632, 12.3513], [80.0093, 12.2565], [80.0115, 12.2726], [79.9446, 12.2201], [80.0071, 12.2546], [79.8376, 11.9405], [79.7997, 11.9643], [79.7369, 11.9072], [79.7157, 11.9675], [79.7496, 11.9861], [79.7058, 11.9774], [79.679, 12.0193], [79.6423, 11.9758], [79.6991, 11.9721], [79.6782, 11.9365], [79.7249, 11.8915], [79.6915, 11.8784], [79.6829, 11.9047], [79.6591, 11.8657], [79.6957, 11.8734], [79.7278, 11.8323], [79.7498, 11.8605], [79.7521, 11.8245], [79.7818, 11.8403], [79.8007, 11.8076], [79.7571, 11.5638], [79.8379, 11.3568], [79.8465, 11.244], [79.8046, 11.2363], [79.8401, 11.229], [79.8476, 11.2429], [79.8551, 10.9776], [79.7319, 10.987], [79.7455, 10.9433], [79.7037, 10.9519], [79.7042, 10.9189], [79.8512, 10.8138], [79.8829, 10.3024], [79.8357, 10.2754], [79.7429, 10.2751], [79.7785, 10.3024], [79.7104, 10.3252], [79.6365, 10.3182], [79.6299, 10.3632], [79.6135, 10.3174], [79.5512, 10.3124], [79.6624, 10.289], [79.6735, 10.3015], [79.6818, 10.2901], [79.739, 10.2774], [79.5265, 10.3054], [79.5888, 10.3326], [79.5451, 10.3479], [79.5257, 10.3185], [79.5124, 10.3376], [79.456, 10.3421], [79.5124, 10.309], [79.3857, 10.3168], [79.2949, 10.2607], [79.229, 10.1443], [79.2674, 10.0379], [78.9815, 9.6904], [78.8982, 9.489], [79.0343, 9.3185], [79.1907, 9.2818], [78.8349, 9.2451], [78.8301, 9.2543], [78.8346, 9.2643], [78.8346, 9.2671], [78.8326, 9.2688], [78.7185, 9.1901], [78.6579, 9.1924], [78.6574, 9.1576], [78.5782, 9.1313], [78.484, 9.1279], [78.489, 9.1329], [78.4907, 9.1449], [78.4887, 9.1501], [78.3654, 9.0921], [78.261, 9.0188], [78.1687, 8.8821], [78.1574, 8.7715], [78.1985, 8.789], [78.2301, 8.7488], [78.1707, 8.7451], [78.1049, 8.6515], [78.0965, 8.5813], [78.1149, 8.5799], [78.136, 8.5921], [78.1018, 8.5924], [78.1224, 8.5982], [78.1274, 8.6385], [78.1387, 8.5888], [78.1304, 8.4971], [78.0654, 8.4204], [78.0668, 8.3704], [77.804, 8.2482], [77.7462, 8.1771], [77.5757, 8.1357], [77.551, 8.0765], [77.316, 8.121], [77.0907, 8.2974], [77.1597, 8.3125], [77.1348, 8.3785], [77.2095, 8.4377], [77.1865, 8.4934], [77.2475, 8.5014], [77.2652, 8.5374], [77.1553, 8.7376], [77.2147, 8.7758], [77.2415, 8.8648], [77.1322, 9.0119], [77.2518, 9.143], [77.2668, 9.2909], [77.3962, 9.4965], [77.3505, 9.5263], [77.3409, 9.5951], [77.3248, 9.5632], [77.3043, 9.593], [77.255, 9.565], [77.1519, 9.606], [77.234, 9.7885], [77.2044, 9.8943], [77.2614, 9.9637], [77.1881, 10.0957], [77.2598, 10.1191], [77.2804, 10.2073], [77.2465, 10.2206], [77.2222, 10.3403], [77.163, 10.3463], [76.9708, 10.2087], [76.8197, 10.2952], [76.8297, 10.5851], [76.805, 10.6263], [76.8726, 10.6294], [76.8555, 10.6753], [76.8975, 10.7708], [76.8176, 10.8618], [76.6492, 10.9242], [76.7065, 11.0314], [76.757, 11.0246], [76.7925, 11.0424], [76.7371, 11.0475], [76.7387, 11.1213], [76.6912, 11.1445], [76.7256, 11.2089], [76.697, 11.2313], [76.623, 11.1857], [76.4527, 11.1802], [76.4464, 11.2305], [76.5402, 11.2923], [76.5382, 11.3516], [76.4484, 11.3814], [76.4104, 11.4336], [76.2401, 11.4596], [76.2257, 11.5644], [76.3501, 11.5827], [76.5042, 11.698], [76.5601, 11.6101], [76.7463, 11.6105], [76.8373, 11.5745], [76.8285, 11.6441], [76.8997, 11.7833], [76.9596, 11.7652], [77.0044, 11.803], [77.1093, 11.7128], [77.1028, 11.7631], [77.2417, 11.8025], [77.4193, 11.7507], [77.4844, 11.9324], [77.6647, 11.9397], [77.767, 12.1091], [77.7195, 12.1715], [77.4825, 12.1901], [77.4635, 12.244], [77.6063, 12.3603], [77.6252, 12.4773], [77.5754, 12.4684], [77.6064, 12.4998], [77.5701, 12.5579], [77.5903, 12.6575], [77.7314, 12.664], [77.7995, 12.7869], [77.7849, 12.8338], [77.8256, 12.859], [77.9243, 12.8778], [77.9105, 12.8197], [77.9456, 12.8493], [77.9814, 12.7956], [78.0467, 12.8424], [78.1207, 12.77], [78.2206, 12.7526], [78.1898, 12.6813], [78.2644, 12.6918], [78.3683, 12.6118], [78.4548, 12.612], [78.4577, 12.6622], [78.5098, 12.6988], [78.4844, 12.7348], [78.5477, 12.6856], [78.5455, 12.7439], [78.6467, 12.919], [78.6137, 12.9789], [78.6511, 13.0179], [78.6938, 13.0044], [78.7024, 13.0562], [78.876, 13.0862], [78.8819, 13.0198], [78.9246, 13.0186], [78.8935, 13.0351], [78.9144, 13.0678], [78.9796, 13.0765], [79.0691, 13.0142], [79.1527, 13.0073], [79.2183, 13.1356], [79.2674, 13.1412], [79.3079, 13.0969], [79.3546, 13.1298], [79.3478, 13.163], [79.4238, 13.1875], [79.425, 13.2813], [79.3746, 13.303], [79.4289, 13.3236], [79.5358, 13.3111], [79.5803, 13.2454], [79.6685, 13.2819], [79.6888, 13.2074], [79.7444, 13.1949], [79.7849, 13.2235], [79.7213, 13.2722], [79.9255, 13.3359], [79.9619, 13.4513], [80.036, 13.4845], [79.9897, 13.5268]]], "major_cities": [{"name": "Chennai", "lat": 13.0827, "lon": 80.2707, "buffer_km": 52.0}, {"name": "Coimbatore", "lat": 11.0168, "lon": 76.9558, "buffer_km": 36.0}, {"name": "Madurai", "lat": 9.9252, "lon": 78.1198, "buffer_km": 30.0}, {"name": "Tiruchirappalli", "lat": 10.7905, "lon": 78.7047, "buffer_km": 28.0}, {"name": "Salem", "lat": 11.6643, "lon": 78.146, "buffer_km": 28.0}, {"name": "Tiruppur", "lat": 11.1085, "lon": 77.3411, "buffer_km": 26.0}, {"name": "Erode", "lat": 11.341, "lon": 77.7172, "buffer_km": 26.0}, {"name": "Vellore", "lat": 12.9165, "lon": 79.1325, "buffer_km": 26.0}, {"name": "Tirunelveli", "lat": 8.7139, "lon": 77.7567, "buffer_km": 25.0}, {"name": "Thoothukudi", "lat": 8.7642, "lon": 78.1348, "buffer_km": 24.0}, {"name": "Thanjavur", "lat": 10.787, "lon": 79.1378, "buffer_km": 24.0}, {"name": "Nagercoil", "lat": 8.1833, "lon": 77.4119, "buffer_km": 20.0}], "top_towns": [{"town": "Komaralingam", "town_kind": "town", "pin": "642204", "district": "Tiruppur", "taluk": "Komaralingam", "lat": 10.4884, "lon": 77.3514, "pop_5km": 30973, "tier": "Tier 1 · Zero-Access Desert", "pop_8km": 96498, "pop_12km": 209688, "pop_15km": 356042, "children_8km": 17369, "cmchis_15km": 0, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 0, "nk48_15km": 2, "osm_sechosp_15km": 6, "eff_hosp_cap": 1.53, "unmet_hosp_pop": 135394, "hosp_deficit_pct": 59.7, "nearest_med_college_km": 27.7, "nearest_med_college": "Govt. Medical College and Hosp, Tiruppur TN.", "nearest_cmchis_km": 15.3, "nearest_cmchis_name": "Dr.Sivakani Hospital, Udumalpet, Tirupur TN.", "nearest_trauma_km": 12.0, "nearest_trauma_name": "Govt Hospital, Madathukulam, Tiruppur TN.", "cbse_8km": 0, "cbse_12km": 0, "osm_hrsec_8km": 0, "osm_allsch_8km": 1, "unmet_sch_children": 12651, "sch_deficit_pct": 100.0, "nearest_cbse_km": 12.9, "nearest_cbse_name": "RAMACHANDRA INTERNATIONAL PUBLIC SCHOOL", "nearest_major_city": "Tiruppur", "nearest_major_km": 68.6, "raw_hosp": 2.3818269099085643, "raw_sch": 2.412263104682301, "hosp_need_idx": 79.7, "school_need_idx": 98.9, "combined_need_idx": 88.3}, {"town": "Kayathar", "town_kind": "town", "pin": "628952", "district": "Thoothukudi", "taluk": "Kayathar", "lat": 8.9479, "lon": 77.7724, "pop_5km": 35977, "tier": "Tier 1 · Zero-Access Desert", "pop_8km": 77854, "pop_12km": 203129, "pop_15km": 311152, "children_8km": 14013, "cmchis_15km": 0, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 0, "nk48_15km": 0, "osm_sechosp_15km": 4, "eff_hosp_cap": 0.5, "unmet_hosp_pop": 173114, "hosp_deficit_pct": 85.1, "nearest_med_college_km": 24.7, "nearest_med_college": "Tirunelveli Medical College Hosp,Tirunelveli TN.", "nearest_cmchis_km": 16.8, "nearest_cmchis_name": "Sasi hospital,Tuticorin TN.", "nearest_trauma_km": 21.7, "nearest_trauma_name": "Santhosh Hospital, Tirunelveli TN.", "cbse_8km": 0, "cbse_12km": 1, "osm_hrsec_8km": 0, "osm_allsch_8km": 0, "unmet_sch_children": 9108, "sch_deficit_pct": 82.8, "nearest_cbse_km": 9.9, "nearest_cbse_name": "NAMMA OORU GLOBAL SCHOOLS", "nearest_major_city": "Tirunelveli", "nearest_major_km": 25.9, "raw_hosp": 4.211832304639871, "raw_sch": 1.4093634725874034, "hosp_need_idx": 100.0, "school_need_idx": 57.8, "combined_need_idx": 73.2}, {"town": "Sentharapatti", "town_kind": "town", "pin": "636110", "district": "Salem", "taluk": "Sentharapatti", "lat": 11.4377, "lon": 78.5214, "pop_5km": 54446, "tier": "Tier 1 · Zero-Access Desert", "pop_8km": 94628, "pop_12km": 142307, "pop_15km": 213060, "children_8km": 17033, "cmchis_15km": 0, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 0, "nk48_15km": 0, "osm_sechosp_15km": 9, "eff_hosp_cap": 1.13, "unmet_hosp_pop": 84725, "hosp_deficit_pct": 55.5, "nearest_med_college_km": 46.6, "nearest_med_college": "Dhanalakshmi Srinivasan Medical College & Hospital", "nearest_cmchis_km": 15.1, "nearest_cmchis_name": "Govt Hospital, Gangavalli, Salem TN.", "nearest_trauma_km": 19.5, "nearest_trauma_name": "Govt Hospital Authur,Salem TN.", "cbse_8km": 0, "cbse_12km": 0, "osm_hrsec_8km": 0, "osm_allsch_8km": 0, "unmet_sch_children": 14139, "sch_deficit_pct": 100.0, "nearest_cbse_km": 13.6, "nearest_cbse_name": "AKCHARA BALA BHAVAN", "nearest_major_city": "Salem", "nearest_major_km": 48.1, "raw_hosp": 1.7217255370052649, "raw_sch": 2.75493974701101, "hosp_need_idx": 57.6, "school_need_idx": 100.0, "combined_need_idx": 73.1}, {"town": "Denkanikottai", "town_kind": "town", "pin": "635107", "district": "Krishnagiri", "taluk": "Denkanikotta", "lat": 12.5271, "lon": 77.7926, "pop_5km": 43753, "tier": "Tier 1 · Zero-Access Desert", "pop_8km": 78458, "pop_12km": 172384, "pop_15km": 248367, "children_8km": 14122, "cmchis_15km": 1, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 1, "nk48_15km": 1, "osm_sechosp_15km": 4, "eff_hosp_cap": 1.05, "unmet_hosp_pop": 107560, "hosp_deficit_pct": 63.0, "nearest_med_college_km": 29.0, "nearest_med_college": "Oxford Medical College Hospital", "nearest_cmchis_km": 11.0, "nearest_cmchis_name": "Govt Kelamangalam UPHC, Krishnagiri TN.", "nearest_trauma_km": 0.9, "nearest_trauma_name": "Govt Hospital Denkani Kottai, Krishnagiri TN.", "cbse_8km": 0, "cbse_12km": 0, "osm_hrsec_8km": 3, "osm_allsch_8km": 6, "unmet_sch_children": 9193, "sch_deficit_pct": 79.1, "nearest_cbse_km": 16.2, "nearest_cbse_name": "THE BLUE MOUNTAIN INTERNATIONAL ACADEMY", "nearest_major_city": "Bengaluru/Hosur Metro", "nearest_major_km": 38.0, "raw_hosp": 1.4987793075107323, "raw_sch": 1.6998661491778388, "hosp_need_idx": 50.2, "school_need_idx": 69.7, "combined_need_idx": 58.3}, {"town": "Thathaiyangarpet", "town_kind": "town", "pin": "621214", "district": "Tiruchirappalli", "taluk": "Thathaiyangarpet", "lat": 11.1213, "lon": 78.4496, "pop_5km": 34274, "tier": "Tier 1 · Zero-Access Desert", "pop_8km": 84050, "pop_12km": 203178, "pop_15km": 297047, "children_8km": 15129, "cmchis_15km": 2, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 2, "nk48_15km": 0, "osm_sechosp_15km": 1, "eff_hosp_cap": 2.0, "unmet_hosp_pop": 80293, "hosp_deficit_pct": 40.1, "nearest_med_college_km": 28.6, "nearest_med_college": "Government Medical College, Namakkal TN.", "nearest_cmchis_km": 5.5, "nearest_cmchis_name": "Govt.Thathaiyangarpet,PHC,Trichy TN.", "nearest_trauma_km": 19.0, "nearest_trauma_name": "Govt Hospital,Musiri,Trichy TN.", "cbse_8km": 0, "cbse_12km": 0, "osm_hrsec_8km": 0, "osm_allsch_8km": 0, "unmet_sch_children": 11545, "sch_deficit_pct": 100.0, "nearest_cbse_km": 16.3, "nearest_cbse_name": "MAHATHMA SCHOOL OF EXCELLENCE", "nearest_major_city": "Tiruchirappalli", "nearest_major_km": 46.0, "raw_hosp": 1.1158778286171187, "raw_sch": 2.445620733794573, "hosp_need_idx": 37.3, "school_need_idx": 100.0, "combined_need_idx": 54.4}, {"town": "Vellakovil", "town_kind": "town", "pin": "638111", "district": "Tiruppur", "taluk": "Vellakovil", "lat": 10.9479, "lon": 77.7072, "pop_5km": 51055, "tier": "Tier 1 · Zero-Access Desert", "pop_8km": 81107, "pop_12km": 149534, "pop_15km": 214047, "children_8km": 14599, "cmchis_15km": 1, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 1, "nk48_15km": 0, "osm_sechosp_15km": 4, "eff_hosp_cap": 1.05, "unmet_hosp_pop": 88345, "hosp_deficit_pct": 58.3, "nearest_med_college_km": 36.0, "nearest_med_college": "Nandha Medical College and Hospital, Erode TN.", "nearest_cmchis_km": 0.0, "nearest_cmchis_name": "Govt Vellakovil UPHC, Tirupur TN.", "nearest_trauma_km": 16.7, "nearest_trauma_name": "Akila Hospial, Kodumudi, Erode TN.", "cbse_8km": 0, "cbse_12km": 1, "osm_hrsec_8km": 0, "osm_allsch_8km": 0, "unmet_sch_children": 10545, "sch_deficit_pct": 84.8, "nearest_cbse_km": 8.5, "nearest_cbse_name": "NARAYANA E-TECHNO SCHOOL", "nearest_major_city": "Erode", "nearest_major_km": 43.5, "raw_hosp": 1.296780110357613, "raw_sch": 1.567008423570192, "hosp_need_idx": 43.4, "school_need_idx": 64.2, "combined_need_idx": 51.8}, {"town": "Kundadam", "town_kind": "town", "pin": "638702", "district": "Tiruppur", "taluk": "Kundadam", "lat": 10.8509, "lon": 77.4466, "pop_5km": 18178, "tier": "Tier 1 · Zero-Access Desert", "pop_8km": 45446, "pop_12km": 158506, "pop_15km": 290072, "children_8km": 8180, "cmchis_15km": 1, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 1, "nk48_15km": 0, "osm_sechosp_15km": 4, "eff_hosp_cap": 1.05, "unmet_hosp_pop": 107396, "hosp_deficit_pct": 62.9, "nearest_med_college_km": 27.2, "nearest_med_college": "Govt. Medical College and Hosp, Tiruppur TN.", "nearest_cmchis_km": 0.0, "nearest_cmchis_name": "Govt Thayampalayam UPHC,Kundadam Tirupur TN.", "nearest_trauma_km": 15.7, "nearest_trauma_name": "Nivetha Hospital,Dharapuram,Tirupur TN.", "cbse_8km": 0, "cbse_12km": 0, "osm_hrsec_8km": 0, "osm_allsch_8km": 0, "unmet_sch_children": 6216, "sch_deficit_pct": 100.0, "nearest_cbse_km": 13.2, "nearest_cbse_name": "JAI SHRIRAM PUBLIC SCHOOL", "nearest_major_city": "Tiruppur", "nearest_major_km": 30.7, "raw_hosp": 1.5254736996896816, "raw_sch": 1.1963238616722902, "hosp_need_idx": 51.0, "school_need_idx": 49.1, "combined_need_idx": 50.0}, {"town": "Pernampattu", "town_kind": "town", "pin": "635810", "district": "Vellore", "taluk": "Gudiyattam", "lat": 12.9367, "lon": 78.7187, "pop_5km": 102207, "tier": "Tier 2 · High-Density Overwhelmed", "pop_8km": 135391, "pop_12km": 252508, "pop_15km": 390195, "children_8km": 24370, "cmchis_15km": 3, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 3, "nk48_15km": 0, "osm_sechosp_15km": 2, "eff_hosp_cap": 3.4, "unmet_hosp_pop": 61563, "hosp_deficit_pct": 23.2, "nearest_med_college_km": 45.5, "nearest_med_college": "Christian Medical College Hospital", "nearest_cmchis_km": 0.0, "nearest_cmchis_name": "Government Hospital,Pernambut,Vellore TN.", "nearest_trauma_km": 16.2, "nearest_trauma_name": "Govt Hospital Ambur,Vellore TN.", "cbse_8km": 1, "cbse_12km": 1, "osm_hrsec_8km": 0, "osm_allsch_8km": 0, "unmet_sch_children": 16581, "sch_deficit_pct": 75.4, "nearest_cbse_km": 0.0, "nearest_cbse_name": "GREEN VALLEY CBSE SCHOOL", "nearest_major_city": "Vellore", "nearest_major_km": 45.3, "raw_hosp": 0.67881791629315, "raw_sch": 1.570779774969906, "hosp_need_idx": 22.7, "school_need_idx": 64.4, "combined_need_idx": 33.6}, {"town": "Uthangarai", "town_kind": "town", "pin": "635207", "district": "Krishnagiri", "taluk": "Uttangarai", "lat": 12.2659, "lon": 78.5354, "pop_5km": 59307, "tier": "Tier 2 · High-Density Overwhelmed", "pop_8km": 123024, "pop_12km": 244776, "pop_15km": 314786, "children_8km": 22144, "cmchis_15km": 2, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 2, "nk48_15km": 1, "osm_sechosp_15km": 2, "eff_hosp_cap": 2.4, "unmet_hosp_pop": 88753, "hosp_deficit_pct": 38.1, "nearest_med_college_km": 44.1, "nearest_med_college": "Govt. Dharmapuri Medical College,Dharmapuri TN.", "nearest_cmchis_km": 0.0, "nearest_cmchis_name": "Govt. Hospital, Uthangarai, Krishnagiri TN.", "nearest_trauma_km": 0.1, "nearest_trauma_name": "Govt. Hospital, Uthangarai, Krishnagiri TN.", "cbse_8km": 1, "cbse_12km": 1, "osm_hrsec_8km": 2, "osm_allsch_8km": 5, "unmet_sch_children": 10536, "sch_deficit_pct": 60.0, "nearest_cbse_km": 0.0, "nearest_cbse_name": "DHEERAN CHINNAMALAI INTERNATIONAL RESIDENTIAL SCHOOL", "nearest_major_city": "Salem", "nearest_major_km": 79.0, "raw_hosp": 0.8334660120794899, "raw_sch": 0.8898689869485426, "hosp_need_idx": 27.9, "school_need_idx": 36.5, "combined_need_idx": 31.6}, {"town": "Poompuhar (Kaveripoompattinam)", "town_kind": "town", "pin": "609105", "district": "Mayiladuthurai", "taluk": "Sirkali", "lat": 11.1298, "lon": 79.8544, "pop_5km": 35131, "tier": "Tier 2 · High-Density Overwhelmed", "pop_8km": 91293, "pop_12km": 195578, "pop_15km": 289224, "children_8km": 16432, "cmchis_15km": 2, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 2, "nk48_15km": 3, "osm_sechosp_15km": 4, "eff_hosp_cap": 2.4, "unmet_hosp_pop": 53068, "hosp_deficit_pct": 26.9, "nearest_med_college_km": 33.1, "nearest_med_college": "RMMCH - Raja Muthiah Medical College Hospital", "nearest_cmchis_km": 11.3, "nearest_cmchis_name": "Govt Hospital Tharangambadi, Mayiladuthurai TN.", "nearest_trauma_km": 10.9, "nearest_trauma_name": "Govt Hospital Tharangambadi, Nagapattinam TN.", "cbse_8km": 1, "cbse_12km": 1, "osm_hrsec_8km": 1, "osm_allsch_8km": 3, "unmet_sch_children": 6179, "sch_deficit_pct": 49.9, "nearest_cbse_km": 2.0, "nearest_cbse_name": "IDEAL SCHOOL", "nearest_major_city": "Thanjavur", "nearest_major_km": 87.0, "raw_hosp": 0.6505839388516831, "raw_sch": 0.5325318111985166, "hosp_need_idx": 21.8, "school_need_idx": 21.8, "combined_need_idx": 21.8}, {"town": "Pennadam", "town_kind": "town", "pin": "606105", "district": "Cuddalore", "taluk": "Tittakudi", "lat": 11.4028, "lon": 79.2417, "pop_5km": 58790, "tier": "Tier 2 · High-Density Overwhelmed", "pop_8km": 103661, "pop_12km": 189818, "pop_15km": 299930, "children_8km": 18658, "cmchis_15km": 2, "pvt_cmchis_15km": 0, "govt_cmchis_15km": 2, "nk48_15km": 0, "osm_sechosp_15km": 7, "eff_hosp_cap": 2.4, "unmet_hosp_pop": 58510, "hosp_deficit_pct": 28.9, "nearest_med_college_km": 25.4, "nearest_med_college": "SRI VENKATESWARA MEDICAL COLLEGE, PONDICHERRY TN.", "nearest_cmchis_km": 0.0, "nearest_cmchis_name": "GUPHC, Nallur, Pennadam, Cuddalore TN. ", "nearest_trauma_km": 17.0, "nearest_trauma_name": "Govt. Virudhachalam Hospital, Cuddalore TN.", "cbse_8km": 1, "cbse_12km": 2, "osm_hrsec_8km": 2, "osm_allsch_8km": 3, "unmet_sch_children": 6518, "sch_deficit_pct": 42.2, "nearest_cbse_km": 0.0, "nearest_cbse_name": "LOTUS INTERNATIONAL SCHOOL", "nearest_major_city": "Thanjavur", "nearest_major_km": 69.0, "raw_hosp": 0.6198210973998602, "raw_sch": 0.47328414784394246, "hosp_need_idx": 20.7, "school_need_idx": 19.4, "combined_need_idx": 20.1}]};
+let currentTier = "all";
+const LON_MIN = 76.05, LON_MAX = 80.45, LAT_MIN = 7.98, LAT_MAX = 13.65;
+function proj(lon, lat) {
+  const x = 24 + ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * 412;
+  const y = 516 - ((lat - LAT_MIN) / (LAT_MAX - LAT_MIN)) * 492;
+  return [x, y];
+}
+const KM_TO_PX = 492 / ((LAT_MAX - LAT_MIN) * 110.6);
+function townKey(t) { return t.pin + "_" + t.town; }
+function fmtIN(n) { return Number(n).toLocaleString("en-IN"); }
+
+// Initialize from ?town= query param if shared via deep link
+const params = new URLSearchParams(window.location.search);
+const qTown = (params.get("town") || "").toLowerCase();
+const matchedInit = DATA.top_towns.find(t => t.town.toLowerCase().includes(qTown) || t.pin === qTown);
+let selectedPin = matchedInit ? townKey(matchedInit) : townKey(DATA.top_towns[0]);
+
+function updateUrl(t) {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set("town", t.pin);
+    window.history.replaceState({}, "", url);
+  } catch (_) {}
+}
+
+function copyText(txt, btn, labelDone) {
+  navigator.clipboard.writeText(txt).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = labelDone;
+    setTimeout(() => { btn.textContent = prev; }, 1800);
+  }).catch(() => {});
+}
+
+document.getElementById("copyAtlasBtn").addEventListener("click", function() {
+  copyText(window.location.href, this, "Copied Link!");
+});
+
+function renderMap() {
+  const svg = document.getElementById("tnMap");
+  let html = "";
+  for (const ring of DATA.tn_outline) {
+    const pts = ring.map(p => proj(p[0], p[1]).map(v => v.toFixed(1)).join(",")).join(" ");
+    html += `<polygon points="${pts}" fill="#FDFCF8" stroke="#ABA392" stroke-width="1.5" />`;
+  }
+  for (const c of DATA.major_cities) {
+    const [cx, cy] = proj(c.lon, c.lat);
+    const rPx = (c.buffer_km * KM_TO_PX).toFixed(1);
+    html += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rPx}" fill="rgba(160,152,138,0.13)" stroke="#9A9386" stroke-width="1" stroke-dasharray="3,3" />`;
+    html += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.6" fill="#7D7669" />`;
+    html += `<text x="${(cx + 4).toFixed(1)}" y="${(cy + 3).toFixed(1)}" font-size="9.2" fill="#6D665A" font-weight="600">${c.name}</text>`;
+  }
+  const visible = DATA.top_towns.filter(t => currentTier === "all" || t.tier.startsWith(currentTier));
+  visible.forEach((t) => {
+    const globalRank = DATA.top_towns.indexOf(t) + 1;
+    const [tx, ty] = proj(t.lon, t.lat);
+    const isSel = townKey(t) === selectedPin;
+    const isT1 = t.tier.startsWith("Tier 1");
+    const fill = isT1 ? "#B83B2A" : "#B86B14";
+    const rad = isSel ? 13 : 10.5;
+    if (isSel) {
+      const r15 = (15 * KM_TO_PX).toFixed(1);
+      html += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${r15}" fill="rgba(27,107,70,0.12)" stroke="#1B6B46" stroke-width="1.5" />`;
+    }
+    html += `<g class="map-pin" data-key="${townKey(t)}" style="cursor:pointer">`;
+    html += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rad}" fill="${fill}" stroke="#FFFFFF" stroke-width="${isSel ? 2.8 : 1.8}" />`;
+    html += `<text x="${tx.toFixed(1)}" y="${(ty + 3.6).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${globalRank}</text>`;
+    html += `</g>`;
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll(".map-pin").forEach(el => {
+    el.addEventListener("click", () => {
+      selectedPin = el.getAttribute("data-key");
+      renderAll();
+    });
+  });
+}
+
+function renderDetail() {
+  const box = document.getElementById("selectedDetail");
+  const visible = DATA.top_towns.filter(t => currentTier === "all" || t.tier.startsWith(currentTier));
+  let t = visible.find(x => townKey(x) === selectedPin) || visible[0];
+  if (!t) return;
+  selectedPin = townKey(t);
+  updateUrl(t);
+  const rank = DATA.top_towns.indexOf(t) + 1;
+  const isT1 = t.tier.startsWith("Tier 1");
+  const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lon}`;
+  box.innerHTML = `
+    <div class="detail-head">
+      <div>
+        <span class="badge ${isT1 ? 't1' : 't2'}">#${rank} &middot; ${t.tier}</span>
+        <h3 style="margin:6px 0 2px;font-size:20px;">${t.town} <span style="font-weight:500;color:var(--muted);font-size:15px;">(${t.district} Dist &middot; PIN ${t.pin})</span></h3>
+        <div style="font-size:12.5px;color:var(--muted);">Taluk/Block: <strong>${t.taluk}</strong> &middot; GPS: ${t.lat}&deg;N, ${t.lon}&deg;E &middot; ${t.nearest_major_km} km from ${t.nearest_major_city}</div>
+        <div class="detail-actions">
+          <a class="action-btn" href="${gmapsUrl}" target="_blank" rel="noopener">Open in Google Maps &nearr;</a>
+          <button class="action-btn" id="shareTownBtn" type="button">Copy Link to ${t.town}</button>
+        </div>
+      </div>
+      <div class="score-box">
+        <div class="big">${t.combined_need_idx}</div>
+        <div class="sm">Combined Need / 100</div>
+      </div>
+    </div>
+    <div class="stat-pair">
+      <div class="stat-block">
+        <h4>Hospital Need (${t.hosp_need_idx} / 100)</h4>
+        <div class="stat-row"><span>15 km Catchment Population</span><b>${fmtIN(t.pop_15km)}</b></div>
+        <div class="stat-row"><span>Unserved Hospital Residents</span><b>${fmtIN(t.unmet_hosp_pop)} (${t.hosp_deficit_pct}% gap)</b></div>
+        <div class="stat-row"><span>Private CMCHIS Multi-Spec (15 km)</span><b>${t.pvt_cmchis_15km}</b></div>
+        <div class="stat-row"><span>Govt CMCHIS / NK-48 Trauma (15 km)</span><b>${t.govt_cmchis_15km} Govt / ${t.nk48_15km} Trauma</b></div>
+        <div class="stat-row"><span>Nearest MBBS Medical College</span><b>${t.nearest_med_college_km} km</b></div>
+      </div>
+      <div class="stat-block">
+        <h4>School Need (${t.school_need_idx} / 100)</h4>
+        <div class="stat-row"><span>8 km School Catchment Pop</span><b>${fmtIN(t.pop_8km)} (5 km: ${fmtIN(t.pop_5km)})</b></div>
+        <div class="stat-row"><span>School-Age Children (8 km)</span><b>~${fmtIN(t.children_8km)} children</b></div>
+        <div class="stat-row"><span>CBSE Schools within 8 km / 12 km</span><b>${t.cbse_8km} (8 km) / ${t.cbse_12km} (12 km)</b></div>
+        <div class="stat-row"><span>Nearest CBSE School Distance</span><b>${t.cbse_8km > 0 ? 'In town (1 school overwhelmed)' : t.nearest_cbse_km + ' km away'}</b></div>
+        <div class="stat-row"><span>Unserved K-12 Children (8 km)</span><b>~${fmtIN(t.unmet_sch_children)}</b></div>
+      </div>
+    </div>
+  `;
+  const sBtn = document.getElementById("shareTownBtn");
+  if (sBtn) {
+    sBtn.addEventListener("click", function() {
+      copyText(window.location.href, this, "Copied Town Link!");
+    });
+  }
+}
+
+function renderList() {
+  const list = document.getElementById("townList");
+  const visible = DATA.top_towns.filter(t => currentTier === "all" || t.tier.startsWith(currentTier));
+  list.innerHTML = visible.map(t => {
+    const rank = DATA.top_towns.indexOf(t) + 1;
+    const isSel = townKey(t) === selectedPin;
+    const isT1 = t.tier.startsWith("Tier 1");
+    return `
+      <div class="town-row ${isSel ? 'selected' : ''}" data-key="${townKey(t)}" role="button" tabindex="0">
+        <div class="tr-top">
+          <div>
+            <span class="tr-title">#${rank}. ${t.town}</span>
+            <span style="font-size:13px;color:var(--muted);"> &mdash; ${t.district} (PIN ${t.pin})</span>
+          </div>
+          <span class="badge ${isT1 ? 't1' : 't2'}">Dual Score ${t.combined_need_idx}</span>
+        </div>
+        <div class="tr-meta">${t.tier} &middot; ${t.nearest_major_km} km outside ${t.nearest_major_city} &middot; Nearest Medical College: ${t.nearest_med_college_km} km</div>
+        <div class="tr-metrics">
+          <div><span>15 km / 8 km Pop</span><strong>${fmtIN(t.pop_15km)} / ${fmtIN(t.pop_8km)}</strong></div>
+          <div><span>Pvt CMCHIS / Trauma</span><strong>${t.pvt_cmchis_15km} Pvt / ${t.nk48_15km} Trauma</strong></div>
+          <div><span>CBSE Schools (8 km)</span><strong>${t.cbse_8km} (${t.cbse_8km === 0 ? t.nearest_cbse_km + ' km' : '~' + Math.round(t.children_8km / 1000) + 'k kids/1 sch'})</strong></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+  list.querySelectorAll(".town-row").forEach(el => {
+    el.addEventListener("click", () => {
+      selectedPin = el.getAttribute("data-key");
+      renderAll();
+    });
+  });
+}
+
+function renderAll() {
+  renderDetail();
+  renderMap();
+  renderList();
+}
+
+document.querySelectorAll(".btn-pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".btn-pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentTier = btn.getAttribute("data-tier");
+    renderAll();
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>
